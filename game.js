@@ -85,13 +85,13 @@ const fateDefs={
  eternal:{name:"Eternal Inflation / Bubble Universe",status:"MODEL-DEPENDENT SPECULATION",kind:"speculative",desc:"In some inflationary models, inflation continues in parts of spacetime while bubble regions exit it. This is a multiverse transition, not simply the terminal fate of one bubble.",potential:20000000000000,needs:[{key:"clusters",amount:180},{key:"quasars",amount:150}],reward:1.65,imprint:"A bubble-universe imprint creates an additional branch in the Multiverse."}
 };
 const fateResearchDefs=[
- {id:"rip",name:"Phantom dark energy",unlock:2,cost:18,desc:"Investigate a Big Rip future in which dark energy grows with time."},
- {id:"heat",name:"Thermodynamic end state",unlock:2,cost:22,desc:"Model the far-future loss of usable free-energy gradients."},
- {id:"bounce",name:"Quantum-gravity bounce",unlock:3,cost:32,desc:"Study non-singular transitions at extreme density."},
- {id:"vacuum",name:"Metastable vacuum",unlock:3,cost:40,desc:"Investigate false-vacuum decay and bubble nucleation."},
- {id:"ekpyrotic",name:"Ekpyrotic phase",unlock:4,cost:52,desc:"Explore slow contraction and cyclic brane-inspired cosmology."},
- {id:"ccc",name:"Conformal geometry of aeons",unlock:5,cost:68,desc:"Explore Penrose's conformal cyclic cosmology. This path does not use a Big Crunch."},
- {id:"eternal",name:"Eternal inflation",unlock:6,cost:90,desc:"Investigate self-reproducing inflation and bubble-universe domains."}
+ {id:"rip",name:"Phantom dark energy",unlock:2,cost:14,desc:"Investigate a Big Rip future in which dark energy grows with time."},
+ {id:"heat",name:"Thermodynamic end state",unlock:2,cost:18,desc:"Model the far-future loss of usable free-energy gradients."},
+ {id:"bounce",name:"Quantum-gravity bounce",unlock:3,cost:26,desc:"Study non-singular transitions at extreme density."},
+ {id:"vacuum",name:"Metastable vacuum",unlock:3,cost:34,desc:"Investigate false-vacuum decay and bubble nucleation."},
+ {id:"ekpyrotic",name:"Ekpyrotic phase",unlock:4,cost:44,desc:"Explore slow contraction and cyclic brane-inspired cosmology."},
+ {id:"ccc",name:"Conformal geometry of aeons",unlock:5,cost:58,desc:"Explore Penrose's conformal cyclic cosmology. This path does not use a Big Crunch."},
+ {id:"eternal",name:"Eternal inflation",unlock:6,cost:76,desc:"Investigate self-reproducing inflation and bubble-universe domains."}
 ];
 const metaDefs={
  gravity:{name:"Gravitational coupling",desc:"Increase the efficiency of gravitational collapse, halos and large-scale structure.",base:12,growth:1.95,effect:"+12% structure formation / level"},

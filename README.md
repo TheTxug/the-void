@@ -14,7 +14,7 @@ The repository is configured for GitHub Pages. Keep all app files in the reposit
 - Every 10 structure/research upgrades in a universe add +1.5% to all production. The current milestone bonus is displayed in the Structures panel and the current development requirement appears on the timeline.
 - Manual fluctuations scale with current automatic Cosmic Potential production. A pulse adds 5% of one second of current potential production, with a 500 ms input limit. Holding the button therefore adds about 10% at most; it cannot replace the idle economy.
 - Era resonance, development milestones and multiverse resonance now affect all physical resource production as well as Cosmic Potential. Quantum Gravity also improves physical-process output, and Baryogenesis now correctly affects baryon generation.
-- Structure cost-growth curves and permanent multiverse upgrade curves have been softened to work with the additional development gates. Seed rewards from cosmic fates have been slightly moderated.
+- Structure cost-growth curves and permanent multiverse upgrade curves have been softened to work with the additional development gates. Seed rewards from cosmic fates have been slightly moderated. The Primordial Seed price ladder for later cosmic-fate research has also been lowered in step with these rewards, so the first post-prestige route remains attainable without eliminating the trade-off against permanent upgrades.
 - Settings have moved out of the game tabs into a compact top-right cogwheel that expands on hover/focus and remains usable on touch screens.
 - The number-notation options and guarded full reset are retained.
 
