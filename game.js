@@ -1,46 +1,92 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
-const SAVE_KEY="the-void-save-v02";
-const fresh=()=>({version:2,matter:0,energy:0,darkMatter:0,extractors:0,harvesters:0,reactors:0,cores:0,efficiency:0,totalMatter:0,taps:0,collapses:0,seconds:0,universe:1,log:["The void has awakened."]});
+const SAVE_KEY="the-void-save-v03", OLD_SAVE_KEY="the-void-save-v02", VERSION=3;
+const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n<1000)return n.toFixed(n<10&&n%1!==0?2:0);const units=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc","Ud"];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++}return n>=1000?n.toExponential(2):n.toFixed(2)+units[i]};
+const fresh=()=>({version:VERSION,matter:0,energy:0,darkMatter:0,darkMatterTotal:0,extractors:0,harvesters:0,reactors:0,riftEngines:0,capacitors:0,research:{gravitation:0,resonance:0,siphon:0,riftTheory:0},permanent:{gravityWell:0,eventHorizon:0,deepMemory:0},legacyCoreBonus:0,totalMatter:0,lifetimeMatter:0,taps:0,collapses:0,seconds:0,universe:1,beaconStage:0,log:["The universe is silent.","A singularity stirs in the dark."],announced:{}});
 let state=fresh(),lastTick=Date.now(),dirty=false,installPrompt=null;
-const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n<1000)return n.toFixed(n<10&&n%1!==0?1:0);const units=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No"];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++}return n.toFixed(2)+units[i]};
-const production=()=>((state.extractors+8*state.harvesters+50*state.reactors)*(1+state.energy*.025)*(1+state.darkMatter*.15)*(1+state.cores*.5)*(1+state.efficiency*.1));
-const costs={extractors:()=>10*Math.pow(1.16,state.extractors),harvesters:()=>100*Math.pow(1.18,state.harvesters),reactors:()=>1000*Math.pow(1.2,state.reactors)};
-const prestigeGain=()=>Math.floor(Math.sqrt(state.totalMatter/10000));
-function addMatter(amount){if(!Number.isFinite(amount)||amount<=0)return;state.matter+=amount;state.totalMatter+=amount;dirty=true}
-function addLog(message){state.log.unshift(message);state.log=state.log.slice(0,8)}
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({state,savedAt:Date.now()}));$("saveStatus").textContent="PROGRESS SAVED";dirty=false}catch(e){$("saveStatus").textContent="SAVE UNAVAILABLE"}}
-function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;const parsed=JSON.parse(raw);if(parsed?.state?.version===2){state={...fresh(),...parsed.state};const elapsed=Math.min(Math.max(0,(Date.now()-parsed.savedAt)/1000),28800);if(elapsed>0){const earned=production()*elapsed;addMatter(earned);state.seconds+=elapsed;if(earned>0)addLog("Offline production: +"+fmt(earned)+" Matter.")}}}catch(e){state=fresh()}}
-function buyGenerator(key){const cost=costs[key]();if(state.matter+1e-9<cost)return;state.matter-=cost;state[key]++;addLog(key+" acquired.");render()}
-function render(){
-$("matter").textContent=fmt(state.matter);$("matterRate").textContent=fmt(production());$("energy").textContent=fmt(state.energy);$("energyRate").textContent=fmt(state.energy*.01)+" / sec";$("darkMatter").textContent=fmt(state.darkMatter);$("darkBonus").textContent="+"+(state.darkMatter*15)+"% production";$("cycle").textContent="#"+state.universe;
-$("extractorCost").textContent=fmt(costs.extractors());$("harvesterCost").textContent=fmt(costs.harvesters());$("reactorCost").textContent=fmt(costs.reactors());
-$("buyExtractor").disabled=state.matter<costs.extractors();$("buyHarvester").disabled=state.matter<costs.harvesters();$("buyReactor").disabled=state.matter<costs.reactors();
-$("generatorCount").textContent=(state.extractors+state.harvesters+state.reactors)+" owned";$("generatorSummary").textContent=state.extractors+" extractors · "+state.harvesters+" harvesters · "+state.reactors+" reactors";
-const unlocked=state.totalMatter>=500;$("researchStatus").textContent=unlocked?"UNLOCKED":"LOCKED";$("researchHint").textContent=unlocked?"Research systems online. Energy improves all production.":"Accumulate "+fmt(Math.max(0,500-state.totalMatter))+" more Matter to reveal Energy research.";
-$("convertEnergy").disabled=!unlocked||state.matter<100;$("buyCore").disabled=!unlocked||state.energy<5;$("buyEfficiency").disabled=!unlocked||state.energy<10+state.efficiency*10;$("efficiencyCost").textContent=10+state.efficiency*10;
-$("collapseGain").textContent=fmt(prestigeGain());$("collapseButton").disabled=state.totalMatter<10000;
-$("milestoneValue").textContent=fmt(Math.min(state.totalMatter,500))+" / 500";$("milestoneBar").style.width=Math.min(100,state.totalMatter/500*100)+"%";
-$("recordMatter").textContent=fmt(state.totalMatter);$("recordTaps").textContent=fmt(state.taps);$("recordCollapses").textContent=state.collapses;$("recordTime").textContent=fmt(state.seconds)+"s";$("log").innerHTML=state.log.map(x=>"› "+escapeHtml(x)).join("<br>");
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+const countGenerators=()=>state.extractors+state.harvesters+state.reactors+state.riftEngines;
+const costs={extractors:()=>10*Math.pow(1.15,state.extractors),harvesters:()=>120*Math.pow(1.17,state.harvesters),reactors:()=>1500*Math.pow(1.19,state.reactors),riftEngines:()=>35000*Math.pow(1.22,state.riftEngines),capacitors:()=>20*Math.pow(1.55,state.capacitors),gravitation:()=>12*Math.pow(1.65,state.research.gravitation),resonance:()=>25*Math.pow(1.8,state.research.resonance),siphon:()=>40*Math.pow(2,state.research.siphon),gravityWell:()=>2*Math.pow(2,state.permanent.gravityWell),eventHorizon:()=>1*Math.pow(2,state.permanent.eventHorizon),deepMemory:()=>3*Math.pow(2,state.permanent.deepMemory)};
+const globalMultiplier=()=>{
+  const network=1+countGenerators()*state.research.resonance*.02;
+  return (1+state.darkMatterTotal*.15)*(1+state.research.gravitation*.2)*(1+state.capacitors*.1)*(network)*(1+state.permanent.gravityWell*.25)*(1+state.beaconStage*.15)*(1+state.legacyCoreBonus);
+};
+const production=()=>((state.extractors+8*state.harvesters+80*state.reactors+900*state.riftEngines)*globalMultiplier());
+const energyRate=()=>state.capacitors*.08+production()*state.research.siphon*.00004+state.riftEngines*.02;
+const clickPower=()=>Math.max(1,Math.floor((1+state.permanent.eventHorizon)*globalMultiplier()));
+const prestigeGain=()=>Math.max(0,Math.floor(Math.sqrt(state.totalMatter/25000)));
+const milestones=[{value:2500,label:"ENERGY SYSTEMS"},{value:15000,label:"RESEARCH"},{value:25000,label:"UNIVERSAL COLLAPSE"},{value:100000,label:"RIFT THEORY"}];
+const beaconStages=[
+  {name:"Stabilise the Core",description:"Anchor the singularity so it can hold a stable shape.",matter:100000,energy:250,dark:2},
+  {name:"Chart the Rift",description:"Map the fracture beyond the event horizon. Your machines will learn to draw power from the space between worlds.",matter:2000000,energy:2500,dark:10},
+  {name:"Assemble the Beacon",description:"Build a structure large enough to pierce the dark. Every generator and every Collapse has led to this moment.",matter:50000000,energy:25000,dark:35},
+  {name:"Transmit the First Signal",description:"Feed the Beacon one final surge. Find out what has been waiting beyond the Void.",matter:1000000000,energy:250000,dark:100}
+];
+function addLog(message){state.log.unshift(message);state.log=state.log.slice(0,9);dirty=true}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function announceMilestones(){for(const item of milestones){if(state.lifetimeMatter>=item.value&&!state.announced[item.value]){state.announced[item.value]=true;addLog(item.label+" unlocked.")}}}
+function addMatter(amount){if(!Number.isFinite(amount)||amount<=0)return;state.matter+=amount;state.totalMatter+=amount;state.lifetimeMatter+=amount;dirty=true;announceMilestones()}
+function migrate(old){const s=fresh();if(!old||typeof old!=="object")return s;
+  s.matter=Math.max(0,Number(old.matter)||0);s.energy=Math.max(0,Number(old.energy)||0);s.darkMatter=Math.max(0,Number(old.darkMatter)||0);s.darkMatterTotal=Math.max(s.darkMatter,Number(old.darkMatterTotal)||0);
+  for(const key of ["extractors","harvesters","reactors"])s[key]=Math.max(0,Math.floor(Number(old[key])||0));
+  s.capacitors=Math.max(0,Math.floor(Number(old.capacitors??old.cores)||0));s.riftEngines=Math.max(0,Math.floor(Number(old.riftEngines)||0));s.legacyCoreBonus=old.legacyCoreBonus!==undefined?Math.max(0,Number(old.legacyCoreBonus)||0):(Math.max(0,Math.floor(Number(old.cores)||0))*.4);
+  s.research.gravitation=Math.max(0,Math.floor(Number(old.efficiency)||0));
+  s.totalMatter=Math.max(0,Number(old.totalMatter)||0);s.lifetimeMatter=Math.max(s.totalMatter,Number(old.lifetimeMatter)||0);
+  for(const key of ["taps","collapses","seconds","universe"])s[key]=Math.max(0,Number(old[key])||0);
+  s.beaconStage=clamp(Math.floor(Number(old.beaconStage)||0),0,4);s.log=Array.isArray(old.log)?old.log.slice(0,9):s.log;
+  if(old.research&&typeof old.research==="object")s.research={...s.research,...old.research};
+  if(old.permanent&&typeof old.permanent==="object")s.permanent={...s.permanent,...old.permanent};
+  s.research.riftTheory=Math.max(0,Number(s.research.riftTheory)||0);
+  s.announced=old.announced&&typeof old.announced==="object"?old.announced:{};
+  return s;
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("collect").addEventListener("click",()=>{addMatter(1*(1+state.darkMatter*.15));state.taps++;render()});
-$("buyExtractor").onclick=()=>buyGenerator("extractors");$("buyHarvester").onclick=()=>buyGenerator("harvesters");$("buyReactor").onclick=()=>buyGenerator("reactors");
-$("convertEnergy").onclick=()=>{if(state.matter>=100){state.matter-=100;state.energy++;addLog("100 Matter converted into Energy.");render()}};
-$("buyCore").onclick=()=>{if(state.energy>=5){state.energy-=5;state.cores++;addLog("Energy Core activated.");render()}};
-$("buyEfficiency").onclick=()=>{const cost=10+state.efficiency*10;if(state.energy>=cost){state.energy-=cost;state.efficiency++;addLog("Quantum Efficiency increased.");render()}};
-$("collapseButton").onclick=()=>{const gain=prestigeGain();if(gain<1)return;if(!confirm("Collapse this universe and gain "+gain+" Dark Matter?"))return;state.darkMatter+=gain;state.matter=0;state.energy=0;state.extractors=0;state.harvesters=0;state.reactors=0;state.cores=0;state.efficiency=0;state.totalMatter=0;state.collapses++;state.universe++;addLog("Universe collapsed. +"+gain+" Dark Matter.");render();save()};
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({state,savedAt:Date.now()}));$("saveStatus").textContent="PROGRESS SAVED";dirty=false}catch(error){$("saveStatus").textContent="SAVE UNAVAILABLE"}}
+function load(){try{let raw=localStorage.getItem(SAVE_KEY),legacy=false;if(!raw){raw=localStorage.getItem(OLD_SAVE_KEY);legacy=!!raw}if(!raw)return;const data=JSON.parse(raw);state=migrate(data.state||data);if(legacy)addLog("Legacy universe data recovered. Your previous progress has been preserved.");const elapsed=Math.min(Math.max(0,(Date.now()-(Number(data.savedAt)||Date.now()))/1000),8*3600+state.permanent.deepMemory*2*3600);if(elapsed>0){const matterGain=production()*elapsed,energyGain=energyRate()*elapsed;addMatter(matterGain);state.energy+=energyGain;state.seconds+=elapsed;if(matterGain>0||energyGain>0)addLog("While you were away: +"+fmt(matterGain)+" Matter · +"+fmt(energyGain)+" Energy.")}announceMilestones();}catch(error){state=fresh();}}
+function canBuy(key){return state.matter>=costs[key]();}
+function buyGenerator(key){if(key==="harvesters"&&state.lifetimeMatter<1000)return;if(key==="reactors"&&state.lifetimeMatter<10000)return;if(key==="riftEngines"&&(state.research.riftTheory<1||state.totalMatter<100000))return;const cost=costs[key]();if(state.matter+1e-8<cost)return;state.matter-=cost;state[key]++;addLog(({extractors:"Matter Extractor",harvesters:"Void Harvester",reactors:"Dark Reactor",riftEngines:"Rift Engine"})[key]+" brought online.");render()}
+function buyResearch(key){if(state.lifetimeMatter<15000)return;if(key==="riftTheory"){if(state.research.riftTheory||state.energy<80)return;state.energy-=80;state.research.riftTheory=1;addLog("Rift Cartography complete. A new generator blueprint is revealed.");render();return}const cost=costs[key]();if(state.energy+1e-8<cost)return;state.energy-=cost;state.research[key]++;addLog(({gravitation:"Gravitational Compression",resonance:"Harmonic Resonance",siphon:"Zero-Point Siphon"})[key]+" research upgraded.");render()}
+function buyPermanent(key){const cost=costs[key]();if(state.darkMatter<cost)return;state.darkMatter-=cost;state.permanent[key]++;addLog(({gravityWell:"Gravity Well",eventHorizon:"Event Horizon",deepMemory:"Deep Memory"})[key]+" permanently strengthened.");render();save()}
+function convertEnergy(amount){const energy=Math.min(amount,Math.floor(state.matter/250));if(energy<=0)return;state.matter-=energy*250;state.energy+=energy;addLog("Compressed "+fmt(energy*250)+" Matter into "+fmt(energy)+" Energy.");render()}
+function buildBeacon(){const stage=beaconStages[state.beaconStage];if(!stage)return;if(state.matter<stage.matter||state.energy<stage.energy||state.darkMatter<stage.dark)return;state.matter-=stage.matter;state.energy-=stage.energy;state.darkMatter-=stage.dark;state.beaconStage++;addLog("Beacon phase completed: "+stage.name+".");if(state.beaconStage===4)addLog("THE FIRST SIGNAL HAS BEEN TRANSMITTED. Something answered.");render();save()}
+function collapse(){const gain=prestigeGain();if(gain<1)return;if(!confirm("Collapse this universe and gain "+fmt(gain)+" Dark Matter? Your generators and temporary Research will reset; Beacon progress and permanent laws will remain."))return;state.darkMatter+=gain;state.darkMatterTotal+=gain;state.matter=0;state.energy=0;state.extractors=0;state.harvesters=0;state.reactors=0;state.riftEngines=0;state.capacitors=0;state.research.gravitation=0;state.research.resonance=0;state.research.siphon=0;state.totalMatter=0;state.collapses++;state.universe++;addLog("Universe collapsed. +"+fmt(gain)+" Dark Matter condensed from its remains.");render();save()}
+function render(){
+  const prod=production(),eRate=energyRate(),owned=countGenerators(),bonus=(owned*state.research.resonance*2);
+  $("matter").textContent=fmt(state.matter);$("matterRate").textContent=fmt(prod);$("energy").textContent=fmt(state.energy);$("energyRate").textContent=fmt(eRate);$("darkMatter").textContent=fmt(state.darkMatter);$("darkBonus").textContent="+"+fmt(state.darkMatterTotal*15)+"% permanent pressure";$("cycle").textContent="#"+state.universe;$("clickPower").textContent=fmt(clickPower());
+  $("extractorCost").textContent=fmt(costs.extractors());$("harvesterCost").textContent=fmt(costs.harvesters());$("reactorCost").textContent=fmt(costs.reactors());$("riftCost").textContent=fmt(costs.riftEngines());
+  $("buyExtractor").disabled=!canBuy("extractors");$("buyHarvester").disabled=state.lifetimeMatter<1000||!canBuy("harvesters");$("buyReactor").disabled=state.lifetimeMatter<10000||!canBuy("reactors");
+  const riftUnlocked=state.research.riftTheory>0&&state.totalMatter>=100000;$("buyRiftEngine").disabled=!riftUnlocked||!canBuy("riftEngines");$("riftLock").textContent=riftUnlocked?"BLUEPRINT READY":state.research.riftTheory?"NEED 100K THIS UNIVERSE":"NEED RIFT THEORY";$("buyRiftEngine").classList.toggle("locked-upgrade",!riftUnlocked);
+  $("generatorCount").textContent=owned+" owned";$("generatorSummary").textContent=state.extractors+" extractors · "+state.harvesters+" harvesters · "+state.reactors+" reactors · "+state.riftEngines+" rift engines";$("networkBonus").textContent="+"+fmt(bonus)+"%";$("networkCount").textContent=owned+" machines online";
+  const energyOpen=state.lifetimeMatter>=2500,researchOpen=state.lifetimeMatter>=15000,collapseOpen=state.lifetimeMatter>=25000;
+  for(const [name,open] of [["energy",energyOpen],["research",researchOpen],["collapse",collapseOpen]]){$("tab-"+name).disabled=!open;$("lock-"+name).hidden=open;$("panel-"+name).classList.toggle("tab-locked",!open)}
+  $("capacitorCount").textContent=state.capacitors+" installed";$("capacitorCost").textContent=fmt(costs.capacitors());$("buyCapacitor").disabled=!energyOpen||state.energy<costs.capacitors();
+  $("convertOne").disabled=!energyOpen||state.matter<250;$("convertTen").disabled=!energyOpen||state.matter<2500;$("convertMax").disabled=!energyOpen||state.matter<250;
+  $("gravitationLevel").textContent="LV "+state.research.gravitation;$("resonanceLevel").textContent="LV "+state.research.resonance;$("siphonLevel").textContent="LV "+state.research.siphon;$("riftTheoryLevel").textContent=state.research.riftTheory?"LEARNED":"NOT LEARNED";
+  $("gravitationCost").textContent=fmt(costs.gravitation());$("resonanceCost").textContent=fmt(costs.resonance());$("siphonCost").textContent=fmt(costs.siphon());
+  $("buyGravitation").disabled=!researchOpen||state.energy<costs.gravitation();$("buyResonance").disabled=!researchOpen||state.energy<costs.resonance();$("buySiphon").disabled=!researchOpen||state.energy<costs.siphon();$("buyRiftTheory").disabled=!researchOpen||state.research.riftTheory>0||state.energy<80;
+  const stage=beaconStages[state.beaconStage];$("beaconProgress").textContent=state.beaconStage+" / 4";$("recordBeacon").textContent=state.beaconStage+" / 4";
+  if(stage){$("projectPhase").textContent="PHASE 0"+(state.beaconStage+1);$("projectName").textContent=stage.name;$("projectDescription").textContent=stage.description;$("projectState").textContent="INCOMPLETE";$("projectMatter").textContent=fmt(stage.matter);$("projectEnergy").textContent=fmt(stage.energy);$("projectDark").textContent=fmt(stage.dark);$("projectMatterHave").textContent=fmt(state.matter)+" / "+fmt(stage.matter);$("projectEnergyHave").textContent=fmt(state.energy)+" / "+fmt(stage.energy);$("projectDarkHave").textContent=fmt(state.darkMatter)+" / "+fmt(stage.dark);$("buildBeacon").disabled=state.matter<stage.matter||state.energy<stage.energy||state.darkMatter<stage.dark;$("buildBeacon").textContent="CONTRIBUTE RESOURCES";$("beaconHint").textContent="Complete all four phases. The signal is the long-term objective; progress survives Collapse."}else{$("projectPhase").textContent="ALL PHASES COMPLETE";$("projectName").textContent="The First Signal";$("projectDescription").textContent="The Beacon is awake. A signal has crossed the dark — and something has answered.";$("projectState").textContent="SIGNAL RECEIVED";for(const id of ["projectMatter","projectEnergy","projectDark"])$(id).textContent="—";for(const id of ["projectMatterHave","projectEnergyHave","projectDarkHave"])$(id).textContent="COMPLETE";$("buildBeacon").disabled=true;$("buildBeacon").textContent="SIGNAL TRANSMITTED";$("beaconHint").textContent="The First Signal has been transmitted. This is the end of the current objective — and the beginning of another question."}
+  $("beaconVisual").classList.toggle("signal-active",state.beaconStage>=4);$("beaconVisual").querySelector("span").textContent=state.beaconStage>=4?"SIGNAL DETECTED · RESPONSE RECEIVED":"SIGNAL NOT YET DETECTED";document.querySelectorAll(".phase-step").forEach((item,index)=>{item.classList.toggle("done",index<state.beaconStage);item.classList.toggle("current",index===state.beaconStage&&state.beaconStage<4)});
+  const gain=prestigeGain();$("collapseGain").textContent=fmt(gain);$("collapseButton").disabled=!collapseOpen||gain<1;$("collapseStatus").textContent=collapseOpen?"AVAILABLE":"LOCKED · 25K LIFETIME MATTER";$("darkBank").textContent=fmt(state.darkMatter)+" available";
+  $("gravityWellLevel").textContent="LV "+state.permanent.gravityWell;$("eventHorizonLevel").textContent="LV "+state.permanent.eventHorizon;$("deepMemoryLevel").textContent="LV "+state.permanent.deepMemory;$("gravityWellCost").textContent=fmt(costs.gravityWell());$("eventHorizonCost").textContent=fmt(costs.eventHorizon());$("deepMemoryCost").textContent=fmt(costs.deepMemory());$("buyGravityWell").disabled=state.darkMatter<costs.gravityWell();$("buyEventHorizon").disabled=state.darkMatter<costs.eventHorizon();$("buyDeepMemory").disabled=state.darkMatter<costs.deepMemory()||state.permanent.deepMemory>=8;
+  let next=milestones.find(item=>state.lifetimeMatter<item.value);if(next){$("milestoneLabel").textContent="NEXT MILESTONE · "+next.label;$("milestoneValue").textContent=fmt(state.lifetimeMatter)+" / "+fmt(next.value);$("milestoneBar").style.width=clamp(state.lifetimeMatter/next.value*100,0,100)+"%"}else{$("milestoneLabel").textContent="THE FIRST SIGNAL · PHASE "+Math.min(4,state.beaconStage+1);$("milestoneValue").textContent=state.beaconStage+" / 4 COMPLETE";$("milestoneBar").style.width=(state.beaconStage/4*100)+"%"}
+  $("recordLifetime").textContent=fmt(state.lifetimeMatter);$("recordMatter").textContent=fmt(state.totalMatter);$("recordTaps").textContent=fmt(state.taps);$("recordCollapses").textContent=state.collapses;$("recordTime").textContent=fmt(state.seconds)+"s";$("log").innerHTML=state.log.map(line=>"› "+escapeHtml(line)).join("<br>");
+}
+function openTab(name){const button=document.querySelector('.tab[data-tab="'+name+'"]');if(!button||button.disabled)return;document.querySelectorAll(".tab").forEach(item=>item.classList.toggle("active",item===button));["generators","energy","research","beacon","collapse","records"].forEach(key=>$('panel-'+key).classList.toggle("hidden",key!==name))}
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>openTab(button.dataset.tab)));
+$("collect").addEventListener("click",()=>{const amount=clickPower();state.taps++;addMatter(amount);render()});
+$("buyExtractor").onclick=()=>buyGenerator("extractors");$("buyHarvester").onclick=()=>buyGenerator("harvesters");$("buyReactor").onclick=()=>buyGenerator("reactors");$("buyRiftEngine").onclick=()=>buyGenerator("riftEngines");
+$("convertOne").onclick=()=>convertEnergy(1);$("convertTen").onclick=()=>convertEnergy(10);$("convertMax").onclick=()=>convertEnergy(Math.floor(state.matter/250));$("buyCapacitor").onclick=()=>{const cost=costs.capacitors();if(state.energy>=cost){state.energy-=cost;state.capacitors++;addLog("Void Capacitor connected to the network.");render()}};
+$("buyGravitation").onclick=()=>buyResearch("gravitation");$("buyResonance").onclick=()=>buyResearch("resonance");$("buySiphon").onclick=()=>buyResearch("siphon");$("buyRiftTheory").onclick=()=>buyResearch("riftTheory");
+$("buildBeacon").onclick=buildBeacon;$("collapseButton").onclick=collapse;$("buyGravityWell").onclick=()=>buyPermanent("gravityWell");$("buyEventHorizon").onclick=()=>buyPermanent("eventHorizon");$("buyDeepMemory").onclick=()=>buyPermanent("deepMemory");
 $("saveButton").onclick=save;
-$("exportButton").onclick=()=>{const blob=new Blob([JSON.stringify({state,savedAt:Date.now()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="the-void-save.json";a.click();URL.revokeObjectURL(url)};
+$("exportButton").onclick=()=>{const blob=new Blob([JSON.stringify({state,savedAt:Date.now()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="the-void-save.json";link.click();URL.revokeObjectURL(url)};
 $("importButton").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data?.state?.version!==2)throw new Error("Invalid save");state={...fresh(),...data.state};save();render();alert("Save imported successfully.")}catch(err){alert("Could not import this save file.")}e.target.value=""};
-$("resetButton").onclick=()=>{if(confirm("Erase all THE VOID progress? This cannot be undone.")){state=fresh();save();render()}};
-document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===button));["generators","research","collapse","records"].forEach(name=>$("panel-"+name).classList.toggle("hidden",name!==button.dataset.tab))}));
+$("importFile").onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data?.state)throw new Error("Invalid save");state=migrate(data.state);save();render();alert("Save imported successfully.")}catch(error){alert("Could not import this save file.")}event.target.value=""};
+$("resetButton").onclick=()=>{if(confirm("Erase all THE VOID progress? This cannot be undone.")){state=fresh();save();openTab("generators");render()}};
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;$("installButton").hidden=false});
 $("installButton").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installButton").hidden=true};
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-load();render();
-setInterval(()=>{const now=Date.now(),dt=Math.min((now-lastTick)/1000,5);lastTick=now;state.seconds+=dt;addMatter(production()*dt);if(state.energy>0)state.energy+=state.energy*.01*dt;render()},1000);
-setInterval(()=>{if(dirty)save()},12000);
-window.addEventListener("pagehide",save);
+if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+load();announceMilestones();render();
+setInterval(()=>{const now=Date.now(),dt=clamp((now-lastTick)/1000,0,5);lastTick=now;state.seconds+=dt;addMatter(production()*dt);state.energy+=energyRate()*dt;render()},1000);
+setInterval(()=>{if(dirty)save()},10000);window.addEventListener("pagehide",save);
 })();
