@@ -1,18 +1,13 @@
 {
   "name": "THE VOID — Incremental Game",
   "short_name": "THE VOID",
-  "description": "A dark incremental journey from nothing to everything.",
+  "description": "An incremental journey from nothing to the first signal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090911",
-  "theme_color": "#090911",
+  "background_color": "#030405",
+  "theme_color": "#030405",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
 }
