@@ -61,3 +61,33 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
 
 /* Keep the header controls clear of the title on narrow screens. */
 @media(max-width:620px){.topbar{flex-wrap:wrap;gap:12px}.topbar-actions{margin-left:auto}}
+
+
+/* v0.8 — clear confirmation for manual Cosmic Potential pulses */
+.manual-feedback{min-height:1em;margin:6px 0 0;color:var(--accent);font-size:.62rem;letter-spacing:.1em;font-variant-numeric:tabular-nums;opacity:.78}
+.manual-feedback.pulse-feedback-active{animation:manualPulseFeedback .8s ease}
+@keyframes manualPulseFeedback{0%{opacity:1;transform:translateY(2px);text-shadow:0 0 12px rgba(151,187,186,.55)}100%{opacity:.78;transform:translateY(0);text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.manual-feedback.pulse-feedback-active{animation:none}}
+
+
+/* v0.8 — structured evolution gates and transparent era resonance */
+.gate-intro,.gate-note{flex:1 1 100%;color:var(--muted);font-size:.68rem;line-height:1.55}
+.gate-group{flex:1 1 100%;padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:rgba(9,16,18,.48)}
+.gate-heading{margin-bottom:8px;color:var(--accent);font-size:.58rem;font-weight:800;letter-spacing:.13em}
+.gate-items{display:flex;flex-wrap:wrap;gap:7px}
+.development-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}
+.development-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:7px 8px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:.65rem}
+.development-row small{grid-column:1/-1;color:var(--dim);font-size:.58rem;line-height:1.4}
+.era-resonance{margin:14px 0;padding:13px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(145deg,rgba(18,30,32,.8),rgba(8,14,16,.8))}
+.era-resonance-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.era-resonance-head .eyebrow{margin:0;color:var(--accent);font-size:.58rem}
+.era-resonance-head>strong{color:#c3d9d1;font-size:.72rem;letter-spacing:.08em;text-align:right}
+.era-resonance-subtitle{margin:4px 0 0;color:var(--muted);font-size:.65rem}
+.era-resonance-copy{margin:10px 0;color:var(--muted);font-size:.65rem;line-height:1.55}
+.era-effect-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}
+.era-effect-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;padding:7px 8px;border:1px solid var(--line);border-radius:5px;font-size:.64rem}
+.era-effect-row>span{color:var(--text)}
+.era-effect-row>strong{color:#bcd8cd;font-variant-numeric:tabular-nums}
+.era-effect-row>small{grid-column:1/-1;color:var(--dim);font-size:.58rem}
+.era-resonance-empty{margin:8px 0 0;color:var(--dim);font-size:.64rem}
+@media(max-width:620px){.era-resonance-head{align-items:flex-start;flex-direction:column}.era-resonance-head>strong{text-align:left}.development-list,.era-effect-list{grid-template-columns:1fr}}

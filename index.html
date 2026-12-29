@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050809">
   <meta name="description" content="THE VOID — uma viagem incremental pela evolução e pelos destinos possíveis do Universo.">
-  <title>THE VOID — Cosmic Evolution v0.7</title>
+  <title>THE VOID — Cosmic Evolution v0.8</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -35,7 +35,8 @@
     <div class="resource-value" id="potential">0</div>
     <p class="subline"><span id="potentialRate">0</span> potential / second</p>
     <button class="cosmic-core" id="fluctuate" aria-label="Generate cosmic potential"><span class="core-halo halo-a"></span><span class="core-halo halo-b"></span><span class="core-light"></span></button>
-    <p class="tap-hint">MANUAL FLUCTUATION · +<span id="clickPower">0.0018</span> PER PULSE · UP TO ~10% EXTRA WHILE HELD</p>
+    <p class="tap-hint">MANUAL FLUCTUATION · +<span id="clickPower">0.0044</span> CP PER PULSE · UP TO ~25% EXTRA WHILE HELD</p>
+    <p class="manual-feedback" id="manualFeedback" aria-live="polite">CLICK OR HOLD THE CORE TO GENERATE EXTRA POTENTIAL</p>
   </section>
 
   <section class="directive panel" aria-live="polite">
@@ -98,6 +99,7 @@
       <h3 id="nextTitle">Hadronisation</h3>
       <p id="nextDescription">Quarks become confined inside protons, neutrons and other hadrons as the universe cools.</p>
       <div class="requirements" id="epochRequirements"></div>
+      <div class="era-resonance" id="eraResonance" aria-live="polite"></div>
       <button class="primary-button" id="advanceEpoch" disabled>ADVANCE COSMIC TIME</button>
     </div>
     <div class="timeline-list" id="timelineList"></div>
@@ -202,7 +204,7 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <footer><span>THE VOID · BUILD 0.7</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
+  <footer><span>THE VOID · BUILD 0.8</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
 </main>
 <script src="game.js"></script>
 </body>
