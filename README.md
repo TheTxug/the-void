@@ -1,4 +1,4 @@
-# THE VOID — Cosmic Evolution v0.6
+# THE VOID — Cosmic Evolution v0.7
 
 A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
 
@@ -8,22 +8,25 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
 
-## v0.6 — Deliberate cosmic progression
-- Early-game pacing has been substantially slowed. Manual fluctuation pulses are smaller and slower; structures generate less potential relative to their costs.
-- Cosmic era transitions now require key structures and, at selected points, scientific discoveries as well as Cosmic Potential and physical resources. A stage can no longer be left before its defining structure has been acquired.
-- All Cosmic Potential costs, Physics research, structure costs, resource requirements, cosmic fate thresholds, Primordial Seed rewards, permanent multiverse upgrades and multiverse-theory research have been rebalanced together.
-- Multiverse resonance grows more gradually to avoid runaway acceleration.
-- A living cosmic portrait adds visual layers as the timeline progresses: primordial fields, particles, atoms, nebulae, stars, galaxies, compact remnants, quasars, the cosmic web and planetary systems.
-- A Settings menu adds Standard, Scientific, Engineering and Full number notation.
-- Full reset uses a two-part safeguard: an acknowledgement checkbox plus typing `RESET`. Preferences are stored separately and survive a game reset.
+## v0.7 — Resonant progression
+- Every era transition adds a controlled +2.5% production resonance. The bonus applies to Cosmic Potential and physical resources, so each evolution has a tangible economic effect.
+- A new development gate requires 10–14 structure and research purchases within each era before the next transition. The target grows gradually in later eras, and remains separate from the era's existing CP, resource, structure and research requirements.
+- Every 10 structure/research upgrades in a universe add +1.5% to all production. The current milestone bonus is displayed in the Structures panel and the current development requirement appears on the timeline.
+- Manual fluctuations scale with current automatic Cosmic Potential production. A pulse adds 5% of one second of current potential production, with a 500 ms input limit. Holding the button therefore adds about 10% at most; it cannot replace the idle economy.
+- Era resonance, development milestones and multiverse resonance now affect all physical resource production as well as Cosmic Potential. Quantum Gravity also improves physical-process output, and Baryogenesis now correctly affects baryon generation.
+- Structure cost-growth curves and permanent multiverse upgrade curves have been softened to work with the additional development gates. Seed rewards from cosmic fates have been slightly moderated.
+- Settings have moved out of the game tabs into a compact top-right cogwheel that expands on hover/focus and remains usable on touch screens.
+- The number-notation options and guarded full reset are retained.
 
 ## Save migration
-- v0.5 test-run progress is archived in the Cosmic Archive. The active universe restarts under the new v0.6 economy so the rebalanced early progression can be experienced; the old v0.5 save key is not deleted.
-- Existing v0.4/v0.3 matter-based records continue to convert into a legacy multiverse record.
-- Settings are stored separately from game progress. Resetting game progress does not reset number notation preferences. Offline production is capped at 2 hours by default, with 30 minutes added per Primordial Fluctuations multiverse level.
+- Existing v0.6 progress transfers into v0.7, preserving the current universe, era, resources, structures, research and multiverse records. The new per-era development requirement begins at the player's current point, so migration does not retroactively block the current stage.
+- v0.5 progress is archived as a legacy record and the active universe restarts under the new balance.
+- Older v0.4/v0.3 matter-based records continue to convert into a legacy multiverse record.
+- v0.6 number-notation preferences are carried forward. Settings remain separate from game progress and survive a full reset.
+- Offline production remains capped at 2 hours by default, with 30 minutes added per Primordial Fluctuations multiverse level.
 
 ## Scientific framing
 The shared chronology follows the hot Big Bang framework. Early-universe physics beyond tested regimes and all alternative cosmic endings are labelled according to their scientific status; the game does not present speculative fates as established predictions.
 
 ## Experimental status
-Costs, rates and progression are deliberately slow in the early universe and will continue to be tuned through playtesting.
+v0.7 is a balance iteration. The early game remains deliberately slow, while structure and research investments now form a more explicit development loop. Progression targets and production multipliers should continue to be tuned through playtesting.

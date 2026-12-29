@@ -40,3 +40,21 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
 .reset-actions .danger:disabled{opacity:.3;border-color:#51464a}
 @media(max-width:620px){.cosmic-atlas{padding:12px}.atlas-heading h3{font-size:.92rem}.atlas-legend{gap:8px;font-size:.54rem}.reset-dialog-inner{padding:19px}.reset-dialog h2{font-size:1.35rem}.reset-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.art-layer{transition:none!important}}
+/* v0.7 — progression economy and compact settings control */
+.topbar-actions{display:flex;align-items:flex-start;gap:12px;flex:0 0 auto}
+.settings-toggle{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:42px;height:40px;margin-top:7px;padding:0 12px;overflow:hidden;border:1px solid var(--line2);border-radius:7px;background:rgba(12,19,21,.78);color:var(--muted);cursor:pointer;white-space:nowrap;transition:width .28s ease,background .28s ease,border-color .28s ease,color .28s ease}
+.settings-toggle svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
+.settings-toggle span{max-width:0;overflow:hidden;opacity:0;font-size:.62rem;font-weight:750;letter-spacing:.13em;transition:max-width .28s ease,opacity .2s ease}
+.settings-toggle:hover,.settings-toggle:focus-visible{width:132px;border-color:var(--accent);background:#152124;color:var(--accent2)}
+.settings-toggle:hover svg,.settings-toggle:focus-visible svg{transform:rotate(45deg)}
+.settings-toggle:hover span,.settings-toggle:focus-visible span{max-width:78px;opacity:1}
+.settings-dialog{width:min(620px,calc(100% - 28px));max-width:620px;max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;border:1px solid var(--line2);border-radius:13px;background:#0a1012;color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.72)}
+.settings-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.settings-dialog-inner{padding:24px}
+.settings-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.settings-dialog-heading h2{margin:5px 0 0;font-size:1.08rem;font-weight:600;letter-spacing:.07em}
+.settings-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:#101719;color:var(--muted);font-size:1.35rem;line-height:1;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.settings-close:hover{border-color:var(--accent);color:var(--accent2)}
+@media(hover:none){.settings-toggle{width:42px}.settings-toggle span{max-width:0;opacity:0}}
+@media(max-width:620px){.topbar-actions{gap:7px}.settings-dialog-inner{padding:18px}.settings-toggle{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.settings-toggle,.settings-toggle svg,.settings-toggle span,.settings-close{transition:none!important}}
