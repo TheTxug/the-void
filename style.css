@@ -61,3 +61,10 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
 
 /* Keep the header controls clear of the title on narrow screens. */
 @media(max-width:620px){.topbar{flex-wrap:wrap;gap:12px}.topbar-actions{margin-left:auto}}
+
+
+/* v0.8 — clear confirmation for manual Cosmic Potential pulses */
+.manual-feedback{min-height:1em;margin:6px 0 0;color:var(--accent);font-size:.62rem;letter-spacing:.1em;font-variant-numeric:tabular-nums;opacity:.78}
+.manual-feedback.pulse-feedback-active{animation:manualPulseFeedback .8s ease}
+@keyframes manualPulseFeedback{0%{opacity:1;transform:translateY(2px);text-shadow:0 0 12px rgba(151,187,186,.55)}100%{opacity:.78;transform:translateY(0);text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.manual-feedback.pulse-feedback-active{animation:none}}
