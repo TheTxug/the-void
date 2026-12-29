@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050809">
   <meta name="description" content="THE VOID — uma viagem incremental pela evolução e pelos destinos possíveis do Universo.">
-  <title>THE VOID — Cosmic Evolution</title>
+  <title>THE VOID — Cosmic Evolution v0.6</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -49,13 +49,45 @@
     <button class="tab hidden" data-tab="physics" id="tab-physics">Physics <span class="new-badge" id="new-physics" hidden>NEW</span></button>
     <button class="tab hidden" data-tab="fate" id="tab-fate">Cosmic Fate <span class="new-badge" id="new-fate" hidden>NEW</span></button>
     <button class="tab hidden" data-tab="multiverse" id="tab-multiverse">Multiverse <span class="new-badge" id="new-multiverse" hidden>NEW</span></button>
+    <button class="tab" data-tab="settings">Settings</button>
     <button class="tab" data-tab="archive">Archive</button>
   </nav>
 
   <section class="panel tab-panel" id="panel-evolution">
-    <div class="section-heading"><div><p class="eyebrow">THE COSMIC TIMELINE</p><h2 id="timelineHeading">A universe in the making</h2></div><span class="pill" id="timelineProgress">0 / 16</span></div>
+    <div class="section-heading"><div><p class="eyebrow">THE COSMIC TIMELINE</p><h2 id="timelineHeading">A universe in the making</h2></div><span class="pill" id="timelineProgress">1 / 18</span></div>
     <p class="description" id="eraDescription">A hot, dense early state. The earliest moments remain beyond the reach of fully tested physics.</p>
     <div class="science-line"><span class="science-status" id="scienceStatus">THEORETICAL FRONTIER</span><span id="scienceNote">The earliest epoch is not yet fully understood.</span></div>
+    <section class="cosmic-atlas" aria-label="Visual evolution of the universe">
+      <div class="atlas-heading"><div><p class="eyebrow">A LIVING COSMIC PORTRAIT</p><h3>The universe, as it takes shape</h3></div><span class="pill" id="visualStage">ERA 00 / 17</span></div>
+      <svg id="cosmicArtwork" class="cosmic-artwork" viewBox="0 0 760 310" role="img" aria-labelledby="artTitle artDesc" data-era="0">
+        <title id="artTitle">A visual timeline of cosmic evolution</title>
+        <desc id="artDesc">A layered scientific illustration that gains atoms, nebulae, stars, galaxies, black holes and the cosmic web as the player advances.</desc>
+        <defs>
+          <radialGradient id="artGlow"><stop offset="0" stop-color="#dce9e7" stop-opacity=".9"/><stop offset=".18" stop-color="#8eb2b2" stop-opacity=".35"/><stop offset="1" stop-color="#45676c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="artNebulaGradient"><stop offset="0" stop-color="#b5c9c4" stop-opacity=".48"/><stop offset=".4" stop-color="#668c90" stop-opacity=".22"/><stop offset="1" stop-color="#263b42" stop-opacity="0"/></radialGradient>
+          <linearGradient id="artDisk"><stop offset="0" stop-color="#d6e2d9" stop-opacity=".08"/><stop offset=".45" stop-color="#c0d0c8" stop-opacity=".9"/><stop offset=".56" stop-color="#7e9da0" stop-opacity=".8"/><stop offset="1" stop-color="#3a5359" stop-opacity=".04"/></linearGradient>
+          <filter id="artBlur"><feGaussianBlur stdDeviation="17"/></filter>
+          <filter id="artSoft"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <rect width="760" height="310" rx="12" fill="#05090b"/>
+        <g opacity=".55" fill="#c5d6d3">
+          <circle cx="52" cy="42" r="1.2"/><circle cx="120" cy="95" r=".8"/><circle cx="180" cy="36" r="1"/><circle cx="245" cy="80" r=".8"/><circle cx="305" cy="28" r="1.1"/><circle cx="375" cy="70" r=".8"/><circle cx="430" cy="35" r="1"/><circle cx="504" cy="93" r="1.1"/><circle cx="584" cy="42" r=".8"/><circle cx="680" cy="70" r="1.1"/><circle cx="720" cy="34" r=".8"/><circle cx="90" cy="245" r=".8"/><circle cx="210" cy="260" r="1"/><circle cx="340" cy="230" r=".8"/><circle cx="470" cy="270" r="1.1"/><circle cx="610" cy="240" r=".8"/><circle cx="700" cy="265" r="1"/>
+        </g>
+        <g id="artPrimordial" class="art-layer revealed"><circle cx="380" cy="155" r="128" fill="url(#artGlow)"/><circle cx="380" cy="155" r="24" fill="#d5e0dc" opacity=".78" filter="url(#artSoft)"/><path d="M280 160 Q380 80 480 155 Q380 230 280 160Z" fill="none" stroke="#7c9fa0" stroke-opacity=".3" stroke-width="1.5"/></g>
+        <g id="artParticles" class="art-layer revealed" fill="#c4d6d1"><circle cx="345" cy="124" r="3"/><circle cx="412" cy="104" r="2"/><circle cx="430" cy="170" r="3"/><circle cx="360" cy="198" r="2"/><circle cx="300" cy="160" r="1.5"/><circle cx="470" cy="135" r="1.5"/><circle cx="390" cy="145" r="2.5"/></g>
+        <g id="artAtoms" class="art-layer" fill="none" stroke="#a6c2bf" stroke-width="1.5"><g transform="translate(270 140)"><circle r="15"/><ellipse rx="34" ry="13"/><ellipse rx="34" ry="13" transform="rotate(60)"/><circle r="3" fill="#c9d8d1"/></g><g transform="translate(475 183) scale(.8)"><circle r="15"/><ellipse rx="34" ry="13"/><ellipse rx="34" ry="13" transform="rotate(60)"/><circle r="3" fill="#c9d8d1"/></g></g>
+        <g id="artNebula" class="art-layer"><ellipse cx="380" cy="160" rx="240" ry="105" fill="url(#artNebulaGradient)"/><ellipse cx="310" cy="145" rx="100" ry="46" fill="#6d9394" opacity=".14" filter="url(#artBlur)"/><ellipse cx="505" cy="176" rx="125" ry="54" fill="#8b9b91" opacity=".13" filter="url(#artBlur)"/></g>
+        <g id="artStars" class="art-layer" fill="#dce9df"><circle cx="180" cy="138" r="4"/><circle cx="245" cy="210" r="3"/><circle cx="330" cy="70" r="3.5"/><circle cx="420" cy="220" r="4"/><circle cx="520" cy="120" r="3"/><circle cx="600" cy="190" r="4"/><circle cx="650" cy="130" r="2.5"/><g fill="#a8c6c1" opacity=".45" filter="url(#artSoft)"><circle cx="180" cy="138" r="15"/><circle cx="330" cy="70" r="14"/><circle cx="520" cy="120" r="14"/><circle cx="600" cy="190" r="16"/></g></g>
+        <g id="artGalaxy" class="art-layer" fill="none" stroke-linecap="round"><g transform="translate(390 150) rotate(-17)"><path d="M-150 0 C-100 -75 20 -90 135 -25 C190 10 105 85 10 90 C-85 95 -190 40 -135 -30 C-80 -95 70 -45 115 10" stroke="#7d9fa1" stroke-opacity=".7" stroke-width="4"/><path d="M-105 8 C-50 -43 50 -58 105 -9 C145 29 62 57 8 55 C-55 54 -112 24 -90 -10" stroke="#c4d4cc" stroke-opacity=".55" stroke-width="2"/><circle r="12" fill="#d0ded8" stroke="none"/></g></g>
+        <g id="artRemnants" class="art-layer"><circle cx="560" cy="140" r="36" fill="none" stroke="#9ab4b4" stroke-width="2" stroke-dasharray="5 8"/><circle cx="560" cy="140" r="13" fill="#020405" stroke="#d7e4dd" stroke-width="1.2"/><ellipse cx="560" cy="140" rx="62" ry="16" fill="none" stroke="#c6d6cb" stroke-width="5" opacity=".65" transform="rotate(-22 560 140)"/></g>
+        <g id="artQuasars" class="art-layer"><path d="M560 100 L560 16 M560 180 L560 286" stroke="#d4e4dc" stroke-opacity=".6" stroke-width="2"/><path d="M560 100 L560 16 M560 180 L560 286" stroke="#8eb2b5" stroke-opacity=".35" stroke-width="10" filter="url(#artSoft)"/><circle cx="560" cy="140" r="4" fill="#f0f3e8"/></g>
+        <g id="artWeb" class="art-layer" fill="none" stroke="#8aabad" stroke-opacity=".65" stroke-width="1.4"><path d="M35 55 L180 138 L310 72 L390 150 L520 120 L700 55 M50 255 L245 210 L390 150 L600 190 L715 255 M180 138 L245 210 M310 72 L330 70 M520 120 L600 190 M390 150 L470 250 M180 138 L95 235 M520 120 L650 130"/><g fill="#c3d6d1" stroke="none"><circle cx="180" cy="138" r="5"/><circle cx="310" cy="72" r="4"/><circle cx="390" cy="150" r="7"/><circle cx="520" cy="120" r="5"/><circle cx="600" cy="190" r="4"/><circle cx="245" cy="210" r="3"/></g></g>
+        <g id="artPlanets" class="art-layer"><circle cx="245" cy="208" r="22" fill="#5b7677" stroke="#b6c7bf" stroke-width="1"/><path d="M224 200 Q245 190 265 202 M230 219 Q247 212 261 219" fill="none" stroke="#a8bdb4" stroke-opacity=".55"/><circle cx="196" cy="180" r="6" fill="#c6d5ca"/><ellipse cx="245" cy="208" rx="42" ry="12" fill="none" stroke="#9dbab4" stroke-opacity=".5" transform="rotate(-15 245 208)"/></g>
+        <g id="artFarFuture" class="art-layer" fill="none" stroke="#91a8a6" stroke-opacity=".48"><circle cx="390" cy="150" r="95" stroke-dasharray="2 10"/><circle cx="390" cy="150" r="125" stroke-dasharray="1 13"/><path d="M250 150 Q390 20 530 150 Q390 280 250 150"/></g>
+      </svg>
+      <p class="atlas-caption" id="visualCaption">Primordial fields and quantum fluctuations</p>
+      <div class="atlas-legend"><span><i class="legend-dot particle"></i>Particles</span><span><i class="legend-dot stellar"></i>Stars & galaxies</span><span><i class="legend-dot structure"></i>Cosmic structures</span></div>
+    </section>
     <div class="next-event">
       <div class="event-top"><span class="eyebrow">NEXT TRANSITION</span><span class="event-time" id="nextAge">~10⁻⁶ seconds</span></div>
       <h3 id="nextTitle">Hadronisation</h3>
@@ -103,6 +135,25 @@
     <div class="upgrade-list" id="multiverseResearchList"></div>
   </section>
 
+  <section class="panel tab-panel hidden" id="panel-settings">
+    <div class="section-heading"><div><p class="eyebrow">PLAYER PREFERENCES</p><h2>SETTINGS</h2></div><span class="pill">LOCAL</span></div>
+    <p class="description">Adjust how the simulation is displayed. These preferences are stored separately and survive a full game reset.</p>
+    <div class="setting-card">
+      <div><h3>Number notation</h3><p>Choose how Cosmic Potential, resources, rates, upgrade costs and records are displayed.</p></div>
+      <select id="notationSelect" aria-label="Number notation">
+        <option value="standard">Standard abbreviations (1.23M)</option>
+        <option value="scientific">Scientific (1.23e6)</option>
+        <option value="engineering">Engineering (12.30e6)</option>
+        <option value="full">Full numbers (1,230,000)</option>
+      </select>
+      <p class="notation-preview" id="notationPreview">Standard: 12.35M · Scientific: 1.23e7 · Engineering: 12.35e6 · Full: 12,345,678</p>
+    </div>
+    <div class="setting-card reset-card">
+      <div><h3>Reset the entire game</h3><p>Erase every universe, resource, structure, discovery, fate, Primordial Seed and permanent multiverse upgrade. Your display preferences will remain unchanged.</p></div>
+      <button class="secondary-button danger" id="resetButton">RESET ALL PROGRESS</button>
+    </div>
+  </section>
+
   <section class="panel tab-panel hidden" id="panel-archive">
     <p class="eyebrow">OBSERVATION LOG</p><h2>COSMIC ARCHIVE</h2>
     <p class="description">A record of the current universe, previous cosmic fates and the scientific ideas that informed this simulation.</p>
@@ -123,13 +174,25 @@
       <article><span class="science-status speculative">SPECULATIVE MODELS</span><h3>Alternative cosmic futures</h3><p>Big Rip, vacuum decay, bouncing and cyclic cosmologies, ekpyrotic models and conformal cyclic cosmology are explored as theoretical possibilities, not predictions on equal footing with the hot Big Bang model.</p><a href="https://link.springer.com/article/10.1007/s41114-025-00058-z" target="_blank" rel="noopener">Review · Cosmology using numerical relativity ↗</a></article>
       <article><span class="science-status speculative">THEORETICAL FRAMEWORK</span><h3>Conformal cyclic cosmology</h3><p>Penrose's proposal connects successive aeons through an infinitely expanded future boundary. It does not require a conventional Big Crunch and remains controversial.</p><a href="https://link.springer.com/article/10.1007/s10838-024-09678-5" target="_blank" rel="noopener">Review · Conformal cyclic cosmology ↗</a></article>
     </div>
-    <div class="record-actions"><button class="secondary-button" id="saveButton">SAVE NOW</button><button class="secondary-button" id="exportButton">EXPORT SAVE</button><button class="secondary-button" id="importButton">IMPORT SAVE</button><button class="secondary-button danger" id="resetButton">RESET ALL DATA</button></div>
+    <div class="record-actions"><button class="secondary-button" id="saveButton">SAVE NOW</button><button class="secondary-button" id="exportButton">EXPORT SAVE</button><button class="secondary-button" id="importButton">IMPORT SAVE</button></div>
     <input type="file" id="importFile" accept="application/json" hidden>
     <div class="log" id="gameLog">The universe is silent.</div>
   </section>
 
+  <dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetDialogTitle">
+    <div class="reset-dialog-inner">
+      <p class="eyebrow">IRREVERSIBLE ACTION</p>
+      <h2 id="resetDialogTitle">Erase the entire Multiverse?</h2>
+      <p>This will permanently erase all current and previous universes, Cosmic Potential, structures, Physics research, cosmic fates, Primordial Seeds and permanent upgrades. This action cannot be undone.</p>
+      <label class="reset-check"><input type="checkbox" id="resetAcknowledge"> I understand that all game progress will be erased.</label>
+      <label class="reset-word-label" for="resetConfirmInput">Type <strong>RESET</strong> to unlock the final button.</label>
+      <input id="resetConfirmInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type RESET" aria-describedby="resetWordHelp">
+      <small id="resetWordHelp">The reset button remains disabled until both confirmations are complete.</small>
+      <div class="reset-actions"><button class="secondary-button" id="cancelResetButton">CANCEL</button><button class="secondary-button danger" id="confirmResetButton" disabled>ERASE EVERYTHING</button></div>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <footer><span>THE VOID · BUILD 0.5</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
+  <footer><span>THE VOID · BUILD 0.6</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
 </main>
 <script src="game.js"></script>
 </body>

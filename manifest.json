@@ -1,13 +1,18 @@
 {
   "name": "THE VOID — Cosmic Evolution",
   "short_name": "THE VOID",
-  "description": "A dark incremental journey through cosmic evolution, possible futures and the multiverse.",
+  "description": "A slow, evolving incremental simulation of cosmic history and possible cosmic futures.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#050809",
   "theme_color": "#050809",
   "icons": [
-    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
