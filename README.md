@@ -8,30 +8,27 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
 
-## v0.7 — Resonant progression
-- Every era transition adds a controlled +2.5% production resonance. The bonus applies to Cosmic Potential and physical resources, so each evolution has a tangible economic effect.
-- A new development gate requires 10–14 structure and research purchases within each era before the next transition. The target grows gradually in later eras, and remains separate from the era's existing CP, resource, structure and research requirements.
-- Every 10 structure/research upgrades in a universe add +1.5% to all production. The current milestone bonus is displayed in the Structures panel and the current development requirement appears on the timeline.
-- Manual fluctuations scale with current automatic Cosmic Potential production. A pulse adds 5% of one second of current potential production, with a 500 ms input limit. Holding the button therefore adds about 10% at most; it cannot replace the idle economy.
-- Era resonance, development milestones and multiverse resonance now affect all physical resource production as well as Cosmic Potential. Quantum Gravity also improves physical-process output, and Baryogenesis now correctly affects baryon generation.
-- Structure cost-growth curves and permanent multiverse upgrade curves have been softened to work with the additional development gates. Seed rewards from cosmic fates have been slightly moderated. The Primordial Seed price ladder for later cosmic-fate research has also been lowered in step with these rewards, so the first post-prestige route remains attainable without eliminating the trade-off against permanent upgrades.
-- Settings have moved out of the game tabs into a compact top-right cogwheel that expands on hover/focus and remains usable on touch screens.
-- The number-notation options and guarded full reset are retained.
+## v0.8 — clearer progression and readable production bonuses
+- Manual fluctuation pulses grant 12.5% of one second of current passive Cosmic Potential production. The 500 ms pulse interval caps sustained manual input at about +25% of passive production. Every accepted pulse reports the exact CP gained.
+- The flat per-era upgrade counter has been replaced by graduated minimum levels across the four most recently unlocked cornerstone structures. The early foundations use higher investment targets (Quantum Fluctuations 10, Dark-matter halos 9, Baryon fields 8, primordial nucleosynthesis 7, molecular clouds 6); more expensive late-game structures use smaller minimums, down to their defining first level.
+- A required Structure milestone is still shown separately from Development. When the same structure appears in both, its first required level is included in the Development target. Previously acquired levels count; the player never has to repeat purchases when changing eras.
+- The Evolution panel explains the difference between Structure and Development, lists each cornerstone level target, and keeps mandatory scientific Research requirements distinct.
+- Each era transition adds +2.5 percentage points to Cosmic Potential and all physical-resource production. The Evolution panel shows the cumulative linear bonus and calculates the exact extra amount per second attributable to era resonance for every active production stream.
+- Existing development-milestone bonus (+1.5% per 10 total structure/research levels) and multiverse bonuses remain in place.
 
-## v0.8 — Manual fluctuation feedback
-- A manual pulse now grants 12.5% of one second of current passive Cosmic Potential production. The 500 ms pulse interval caps sustained manual input at about +25% of passive production.
-- The current pulse value is shown below the Cosmic Potential core, and every accepted pulse displays the exact Cosmic Potential added so the action is perceptible even when the main balance rounds small fractions.
-- v0.7 saves and number-notation preferences migrate into v0.8 without losing current progress.
+## v0.7 — Resonant progression foundations
+- Era resonance was introduced at +2.5% per transition; development milestones were introduced at +1.5% per 10 structure/research upgrades.
+- The cost-growth curves, Primordial Seed rewards, research ladders and multiverse resonance were rebalanced.
+- Settings moved to the expanding top-right cogwheel, retaining number notation and guarded full reset.
 
 ## Save migration
-- Existing v0.7 progress transfers into v0.8, preserving the current universe, era, resources, structures, research and multiverse records. v0.6 and older supported saves continue to migrate through their existing conversion paths.
-- v0.5 progress is archived as a legacy record and the active universe restarts under the new balance.
-- Older v0.4/v0.3 matter-based records continue to convert into a legacy multiverse record.
-- v0.6 number-notation preferences are carried forward. Settings remain separate from game progress and survive a full reset.
+- v0.7 progress and number-notation preferences migrate into v0.8 without losing the current universe, era, resources, structures, research or multiverse records.
+- v0.6 and older supported save paths remain available through their existing migration logic.
+- Settings remain separate from game progress and survive a full reset.
 - Offline production remains capped at 2 hours by default, with 30 minutes added per Primordial Fluctuations multiverse level.
 
 ## Scientific framing
 The shared chronology follows the hot Big Bang framework. Early-universe physics beyond tested regimes and all alternative cosmic endings are labelled according to their scientific status; the game does not present speculative fates as established predictions.
 
 ## Experimental status
-v0.7 is a balance iteration. The early game remains deliberately slow, while structure and research investments now form a more explicit development loop. Progression targets and production multipliers should continue to be tuned through playtesting.
+v0.8 replaces the flat development counter with a structure-specific investment ladder. The thresholds are an initial balance pass and should be refined through playtesting, especially at the transition into the stellar era and later high-cost stages.
