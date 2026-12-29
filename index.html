@@ -1,162 +1,123 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#020304">
-  <meta name="description" content="THE VOID — a slow incremental journey through a dark universe.">
-  <title>THE VOID — Incremental Game</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">A COSMIC IDLE EXPERIMENT</p>
-        <h1>THE <span>VOID</span></h1>
-        <p class="tagline">Nothing is stable. Everything is waiting.</p>
-      </div>
-      <div class="universe">UNIVERSE<strong id="cycle">#1</strong></div>
-    </header>
-
-    <section class="hero panel">
-      <div class="hero-topline"><span class="eyebrow">PRIMARY RESOURCE</span><span class="system-state"><i></i> SYSTEM STABLE</span></div>
-      <h2>MATTER</h2>
-      <div class="resource-value" id="matter">0</div>
-      <p class="subline"><span id="matterRate">0</span> matter / second</p>
-      <button class="singularity" id="collect" aria-label="Press and hold to generate Matter"><span class="singularity-ring ring-one"></span><span class="singularity-ring ring-two"></span><span class="singularity-core"></span></button>
-      <p class="tap-hint">HOLD THE EVENT HORIZON · +<span id="clickPower">1</span> MATTER / PULSE</p>
-    </section>
-
-    <section class="directive panel" aria-live="polite">
-      <div class="directive-heading"><p class="eyebrow">PRIMARY DIRECTIVE</p><span class="directive-step" id="directiveStep">STAGE 01</span></div>
-      <h2 id="directiveTitle">Stabilise the universe</h2>
-      <p id="directiveText">Gather Matter to unlock the systems needed to build the Beacon and transmit the First Signal.</p>
-      <div class="progress-label"><span id="directiveLabel">NEXT: ENERGY SYSTEMS</span><strong id="directiveValue">0 / 25K</strong></div>
-      <div class="progress"><div id="directiveBar"></div></div>
-      <p class="directive-foot" id="directiveFoot">Long-term objective: construct the Beacon. Collapse will reset this universe; only Dark Matter and its permanent upgrades survive.</p>
-    </section>
-
-    <section class="resource-grid">
-      <article class="panel resource-card"><div class="resource-heading"><span class="resource-dot energy-dot"></span><p class="eyebrow">SECONDARY RESOURCE</p></div><h3>ENERGY</h3><strong id="energy">0</strong><small><span id="energyRate">0</span> / sec</small></article>
-      <article class="panel resource-card"><div class="resource-heading"><span class="resource-dot dark-dot"></span><p class="eyebrow">PRESTIGE RESOURCE</p></div><h3>DARK MATTER</h3><strong id="darkMatter">0</strong><small id="darkBonus">Permanent laws: +0%</small></article>
-    </section>
-
-    <nav class="tabs" aria-label="Game sections">
-      <button class="tab active" data-tab="generators">Generators</button>
-      <button class="tab hidden" data-tab="energy" id="tab-energy">Energy <span class="new-badge" id="new-energy" hidden>NEW</span></button>
-      <button class="tab hidden" data-tab="research" id="tab-research">Research <span class="new-badge" id="new-research" hidden>NEW</span></button>
-      <button class="tab hidden" data-tab="beacon" id="tab-beacon">The Beacon <span class="new-badge" id="new-beacon" hidden>NEW</span></button>
-      <button class="tab hidden" data-tab="collapse" id="tab-collapse">Collapse <span class="new-badge" id="new-collapse" hidden>NEW</span></button>
-      <button class="tab" data-tab="records">Records</button>
-    </nav>
-
-    <section class="panel tab-panel" id="panel-generators">
-      <div class="section-heading"><div><p class="eyebrow">AUTOMATION NETWORK</p><h2>MATTER GENERATORS</h2></div><span class="pill" id="generatorCount">0 owned</span></div>
-      <p class="description">Each machine draws matter from the dark. Generator types support one another, while Research increases the output of the entire network.</p>
-      <div class="synergy-strip"><span>NETWORK RESONANCE</span><strong id="networkBonus">+0%</strong><span id="networkCount">0 machines online</span></div>
-      <p class="hold-hint"><span class="hold-icon">↻</span> Press and hold any upgrade to keep buying while you can afford it.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyExtractor"><span><b>01 · Matter Extractor</b><small>Draws <em>0.25 Matter / sec</em> from local space.</small></span><strong><span id="extractorCost">25</span> M</strong></button>
-        <button class="upgrade hidden" id="buyHarvester"><span><b>02 · Void Harvester</b><small>Draws <em>3 Matter / sec</em> and improves Extractors.</small></span><strong><span id="harvesterCost">400</span> M</strong></button>
-        <button class="upgrade hidden" id="buyReactor"><span><b>03 · Dark Reactor</b><small>Draws <em>18 Matter / sec</em> and improves Harvesters.</small></span><strong><span id="reactorCost">7K</span> M</strong></button>
-        <button class="upgrade hidden" id="buyFurnace"><span><b>04 · Void Furnace</b><small>Draws <em>110 Matter / sec</em> and improves Reactors.</small></span><strong><span id="furnaceCost">150K</span> M</strong></button>
-        <button class="upgrade hidden" id="buyRiftEngine"><span><b>05 · Rift Engine</b><small>Draws <em>700 Matter / sec</em> and a trace of Energy.</small></span><strong><span id="riftCost">4M</span> M</strong></button>
-        <button class="upgrade hidden" id="buySingularityAnchor"><span><b>06 · Singularity Anchor</b><small>Draws <em>4,500 Matter / sec</em> and amplifies the full network.</small></span><strong><span id="anchorCost">120M</span> M</strong></button>
-      </div>
-      <p class="footnote" id="generatorSummary">0 extractors · 0 harvesters · 0 reactors · 0 furnaces · 0 rift engines · 0 anchors</p>
-    </section>
-
-    <section class="panel tab-panel hidden" id="panel-energy">
-      <div class="section-heading"><div><p class="eyebrow">POWER THE IMPOSSIBLE</p><h2>ENERGY SYSTEMS</h2></div><span class="pill" id="energyStatus">ONLINE</span></div>
-      <p class="description">Energy is scarce. Compress Matter into Energy, then invest it in infrastructure that generates power and strengthens the production network.</p>
-      <div class="conversion-card">
-        <div><span class="eyebrow">MATTER CONVERSION</span><strong>1,500 M <span>→</span> 1 E</strong><small>Convert stored Matter into usable Energy.</small></div>
-        <div class="conversion-actions"><button class="secondary-button" id="convertOne">+1 E</button><button class="secondary-button" id="convertTen">+10 E</button><button class="secondary-button" id="convertMax">MAX</button></div>
-      </div>
-      <div class="section-heading sub-heading"><div><p class="eyebrow">ENERGY PRODUCTION</p><h3>POWER INFRASTRUCTURE</h3></div><span class="pill" id="energyInfrastructure">0 installed</span></div>
-      <p class="hold-hint">Each purchase has a compounding cost. Hold to purchase repeatedly.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyCapacitor"><span><b>Void Capacitor</b><small>Generates <em>0.015 Energy / sec</em> and +2% Matter production.</small></span><strong><span id="capacitorCost">25</span> E</strong></button>
-        <button class="upgrade hidden" id="buyFluxCoil"><span><b>Flux Induction Coil</b><small>Generates <em>0.045 Energy / sec</em> and +8% Matter production.</small></span><strong><span id="fluxCoilCost">250</span> E</strong></button>
-        <button class="upgrade hidden" id="buyVacuumBattery"><span><b>Vacuum Battery</b><small>Generates <em>0.12 Energy / sec</em> and +15% Matter production.</small></span><strong><span id="vacuumBatteryCost">1.2K</span> E</strong></button>
-        <button class="upgrade hidden" id="buyQuantumConduit"><span><b>Quantum Conduit</b><small>Generates <em>0.35 Energy / sec</em> and +25% Matter production.</small></span><strong><span id="quantumConduitCost">6K</span> E</strong></button>
-      </div>
-    </section>
-
-    <section class="panel tab-panel hidden" id="panel-research">
-      <div class="section-heading"><div><p class="eyebrow">UNDERSTAND THE DARK</p><h2>RESEARCH</h2></div><span class="pill" id="researchStatus">AVAILABLE</span></div>
-      <p class="description">Research upgrades are temporary laws of this universe. They combine with your generator mix and Energy infrastructure. Every Collapse erases them.</p>
-      <p class="hold-hint">Research can be repeated. Press and hold to invest Energy while available.</p>
-      <div class="upgrade-list research-list">
-        <button class="upgrade" id="buyGravitation"><span><b>Gravitational Compression <i class="level-label" id="gravitationLevel">LV 0</i></b><small>+12% production per level.</small></span><strong><span id="gravitationCost">80</span> E</strong></button>
-        <button class="upgrade hidden" id="buyResonance"><span><b>Harmonic Resonance <i class="level-label" id="resonanceLevel">LV 0</i></b><small>+1.2% production per owned generator, per level.</small></span><strong><span id="resonanceCost">180</span> E</strong></button>
-        <button class="upgrade hidden" id="buyEntanglement"><span><b>Particle Entanglement <i class="level-label" id="entanglementLevel">LV 0</i></b><small>+2.5% production per generator tier owned, per level.</small></span><strong><span id="entanglementCost">500</span> E</strong></button>
-        <button class="upgrade hidden" id="buySiphon"><span><b>Zero-Point Siphon <i class="level-label" id="siphonLevel">LV 0</i></b><small>Extracts Energy from production. +0.000004 E/sec per Matter/sec, per level.</small></span><strong><span id="siphonCost">300</span> E</strong></button>
-        <button class="upgrade hidden" id="buyVacuumFluctuation"><span><b>Vacuum Fluctuations <i class="level-label" id="vacuumFluctuationLevel">LV 0</i></b><small>+5% Matter production and +0.02 Energy/sec per level.</small></span><strong><span id="vacuumFluctuationCost">1.8K</span> E</strong></button>
-        <button class="upgrade hidden" id="buyRiftCartography"><span><b>Rift Cartography <i class="level-label" id="riftCartographyLevel">NOT LEARNED</i></b><small>Maps the fracture and unlocks Rift Engines.</small></span><strong>5K E</strong></button>
-        <button class="upgrade hidden" id="buyMatterInversion"><span><b>Matter Inversion <i class="level-label" id="matterInversionLevel">LV 0</i></b><small>Converts a fraction of production into Energy and unlocks Singularity Anchors.</small></span><strong><span id="matterInversionCost">20K</span> E</strong></button>
-      </div>
-    </section>
-
-    <section class="panel tab-panel hidden" id="panel-beacon">
-      <div class="section-heading"><div><p class="eyebrow">LONG-TERM OBJECTIVE</p><h2>THE FIRST SIGNAL</h2></div><span class="pill" id="beaconProgress">0 / 4</span></div>
-      <p class="description">Build the Beacon and transmit a signal beyond the event horizon. Every phase is assembled within a single universe. Collapse destroys unfinished construction; prepare before you ascend.</p>
-      <div class="beacon-visual" id="beaconVisual"><div class="beacon-core"></div><div class="beacon-orbit orbit-a"></div><div class="beacon-orbit orbit-b"></div><span>NO SIGNAL DETECTED</span></div>
-      <div class="phase-track" id="phaseTrack"><div class="phase-step"><i>01</i><span>Core</span></div><div class="phase-step"><i>02</i><span>Rift</span></div><div class="phase-step"><i>03</i><span>Beacon</span></div><div class="phase-step"><i>04</i><span>Signal</span></div></div>
-      <div class="project-card">
-        <div class="project-top"><div><span class="eyebrow" id="projectPhase">PHASE 01</span><h3 id="projectName">Stabilise the Core</h3></div><span class="project-state" id="projectState">INCOMPLETE</span></div>
-        <p class="project-description" id="projectDescription">Anchor the singularity so it can hold a stable shape.</p>
-        <div class="cost-list">
-          <div class="cost-row"><span>Matter</span><strong id="projectMatter">1M</strong><span id="projectMatterHave">0 / 1M</span></div>
-          <div class="cost-row"><span>Energy</span><strong id="projectEnergy">2K</strong><span id="projectEnergyHave">0 / 2K</span></div>
-          <div class="cost-row"><span>Dark Matter</span><strong id="projectDark">3</strong><span id="projectDarkHave">0 / 3</span></div>
-        </div>
-        <button class="primary-button" id="buildBeacon" disabled>CONTRIBUTE RESOURCES</button>
-      </div>
-      <p class="footnote" id="beaconHint">Complete all four phases in this universe. An unfinished Beacon is lost on Collapse.</p>
-    </section>
-
-    <section class="panel tab-panel hidden" id="panel-collapse">
-      <div class="section-heading"><div><p class="eyebrow">RESET · ASCEND · RETURN</p><h2>UNIVERSAL COLLAPSE</h2></div><span class="pill" id="collapseStatus">AVAILABLE</span></div>
-      <p class="description">Collapse compresses this universe into Dark Matter. Everything resets: Matter, Energy, generators, temporary Research, Beacon construction and all current-run unlocks. Only your Dark Matter balance and upgrades purchased with Dark Matter survive.</p>
-      <div class="gain-card"><span class="eyebrow">DARK MATTER GAIN</span><strong id="collapseGain">0</strong><small>1 Dark Matter per 1M Matter produced; gains grow with the square root of your universe's output.</small></div>
-      <button class="primary-button" id="collapseButton" disabled>COLLAPSE THIS UNIVERSE</button>
-      <div class="section-heading sub-heading"><div><p class="eyebrow">PERMANENT LAWS</p><h3>MEMORIES OF THE VOID</h3></div><span class="pill" id="darkBank">0 available</span></div>
-      <p class="description">These are the only upgrades that survive a Collapse. Invest Dark Matter to make the next universe stronger.</p>
-      <p class="hold-hint">Press and hold to buy multiple levels, while you can afford them.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyGravityWell"><span><b>Gravity Well <i class="level-label" id="gravityWellLevel">LV 0</i></b><small>+12% Matter production per level. Permanent.</small></span><strong><span id="gravityWellCost">1</span> DM</strong></button>
-        <button class="upgrade" id="buyDarkLens"><span><b>Dark Lens <i class="level-label" id="darkLensLevel">LV 0</i></b><small>+6% production per level. Permanent.</small></span><strong><span id="darkLensCost">2</span> DM</strong></button>
-        <button class="upgrade" id="buyEventHorizon"><span><b>Event Horizon <i class="level-label" id="eventHorizonLevel">LV 0</i></b><small>+1 Matter per manual pulse per level. Permanent.</small></span><strong><span id="eventHorizonCost">1</span> DM</strong></button>
-        <button class="upgrade" id="buyVoidSeed"><span><b>Void Seed <i class="level-label" id="voidSeedLevel">LV 0</i></b><small>Start each new universe with 1,000 Matter per level.</small></span><strong><span id="voidSeedCost">3</span> DM</strong></button>
-        <button class="upgrade" id="buyGenesisSpark"><span><b>Genesis Spark <i class="level-label" id="genesisSparkLevel">LV 0</i></b><small>Start each new universe with 2 Energy per level.</small></span><strong><span id="genesisSparkCost">4</span> DM</strong></button>
-        <button class="upgrade" id="buyDarkResonance"><span><b>Dark Resonance <i class="level-label" id="darkResonanceLevel">LV 0</i></b><small>+1.5% production per owned generator, per level. Permanent.</small></span><strong><span id="darkResonanceCost">6</span> DM</strong></button>
-        <button class="upgrade" id="buyDeepMemory"><span><b>Deep Memory <i class="level-label" id="deepMemoryLevel">LV 0</i></b><small>+2 hours of offline production per level, up to 24 hours.</small></span><strong><span id="deepMemoryCost">3</span> DM</strong></button>
-      </div>
-    </section>
-
-    <section class="panel tab-panel hidden" id="panel-records">
-      <p class="eyebrow">OBSERVATION LOG</p><h2>COSMIC RECORDS</h2>
-      <div class="records-grid">
-        <div><small>LIFETIME MATTER</small><b id="recordLifetime">0</b></div>
-        <div><small>THIS UNIVERSE</small><b id="recordMatter">0</b></div>
-        <div><small>ALL-TIME PULSES</small><b id="recordTaps">0</b></div>
-        <div><small>COLLAPSES</small><b id="recordCollapses">0</b></div>
-        <div><small>BEACON PHASE</small><b id="recordBeacon">0 / 4</b></div>
-        <div><small>PLAY TIME</small><b id="recordTime">0s</b></div>
-      </div>
-      <h3 class="log-title">VOID LOG</h3><div class="log" id="log">The universe is silent.</div>
-      <div class="record-actions"><button class="secondary-button" id="saveButton">SAVE NOW</button><button class="secondary-button" id="exportButton">EXPORT SAVE</button><button class="secondary-button danger" id="resetButton">RESET ALL DATA</button></div>
-      <input type="file" id="importFile" accept="application/json" hidden>
-      <button class="secondary-button import-button" id="importButton">IMPORT SAVE</button>
-    </section>
-
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-    <footer><span>THE VOID · BUILD 0.4</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
-  </main>
-  <script src="game.js"></script>
-</body>
-</html>
+THE VOID — Incremental Game
+A COSMIC IDLE EXPERIMENT
+THE VOID
+Nothing is stable. Everything is waiting.
+UNIVERSE#1
+PRIMARY RESOURCE SYSTEM STABLE
+MATTER
+0
+0 matter / second
+HOLD THE EVENT HORIZON · +1 MATTER / PULSE
+PRIMARY DIRECTIVE
+STAGE 01
+Stabilise the universe
+Gather Matter to unlock the systems needed to build the Beacon and transmit the First Signal.
+NEXT: ENERGY SYSTEMS0 / 25K
+Long-term objective: construct the Beacon. Collapse will reset this universe; only Dark Matter and its permanent upgrades survive.
+SECONDARY RESOURCE
+ENERGY
+00 / sec
+PRESTIGE RESOURCE
+DARK MATTER
+0Permanent laws: +0%
+Generators
+Energy NEW
+Research NEW
+The Beacon NEW
+Collapse NEW
+Records
+AUTOMATION NETWORK
+MATTER GENERATORS
+0 owned
+Each machine draws matter from the dark. Generator types support one another, while Research increases the output of the entire network.
+NETWORK RESONANCE+0%0 machines online
+↻ Press and hold any upgrade to keep buying while you can afford it.
+01 · Matter ExtractorDraws 0.25 Matter / sec from local space.25 M
+02 · Void HarvesterDraws 3 Matter / sec and improves Extractors.400 M
+03 · Dark ReactorDraws 18 Matter / sec and improves Harvesters.7K M
+04 · Void FurnaceDraws 110 Matter / sec and improves Reactors.150K M
+05 · Rift EngineDraws 700 Matter / sec and a trace of Energy.4M M
+06 · Singularity AnchorDraws 4,500 Matter / sec and amplifies the full network.120M M
+0 extractors · 0 harvesters · 0 reactors · 0 furnaces · 0 rift engines · 0 anchors
+POWER THE IMPOSSIBLE
+ENERGY SYSTEMS
+ONLINE
+Energy is scarce. Compress Matter into Energy, then invest it in infrastructure that generates power and strengthens the production network.
+MATTER CONVERSION1,500 M → 1 EConvert stored Matter into usable Energy.
++1 E+10 EMAX
+ENERGY PRODUCTION
+POWER INFRASTRUCTURE
+0 installed
+Each purchase has a compounding cost. Hold to purchase repeatedly.
+Void CapacitorGenerates 0.015 Energy / sec and +2% Matter production.25 E
+Flux Induction CoilGenerates 0.045 Energy / sec and +8% Matter production.250 E
+Vacuum BatteryGenerates 0.12 Energy / sec and +15% Matter production.1.2K E
+Quantum ConduitGenerates 0.35 Energy / sec and +25% Matter production.6K E
+UNDERSTAND THE DARK
+RESEARCH
+AVAILABLE
+Research upgrades are temporary laws of this universe. They combine with your generator mix and Energy infrastructure. Every Collapse erases them.
+Research can be repeated. Press and hold to invest Energy while available.
+Gravitational Compression LV 0+12% production per level.80 E
+Harmonic Resonance LV 0+1.2% production per owned generator, per level.180 E
+Particle Entanglement LV 0+2.5% production per generator tier owned, per level.500 E
+Zero-Point Siphon LV 0Extracts Energy from production. +0.000004 E/sec per Matter/sec, per level.300 E
+Vacuum Fluctuations LV 0+5% Matter production and +0.02 Energy/sec per level.1.8K E
+Rift Cartography NOT LEARNEDMaps the fracture and unlocks Rift Engines.5K E
+Matter Inversion LV 0Converts a fraction of production into Energy and unlocks Singularity Anchors.20K E
+LONG-TERM OBJECTIVE
+THE FIRST SIGNAL
+0 / 4
+Build the Beacon and transmit a signal beyond the event horizon. Every phase is assembled within a single universe. Collapse destroys unfinished construction; prepare before you ascend.
+NO SIGNAL DETECTED
+01Core
+02Rift
+03Beacon
+04Signal
+PHASE 01
+Stabilise the Core
+INCOMPLETE
+Anchor the singularity so it can hold a stable shape.
+Matter1M0 / 1M
+Energy2K0 / 2K
+Dark Matter30 / 3
+CONTRIBUTE RESOURCES
+Complete all four phases in this universe. An unfinished Beacon is lost on Collapse.
+TEMPORARY ENGINEERING
+BEACON SYSTEMS
+0 installed
+Tune the structure before transmission. These systems amplify this universe only and are lost on Collapse.
+Resonant Frame LV 0+6% Matter production per level.400K M · 2K E
+Signal Array LV 0Generates +0.08 Energy / sec per level.1.5M M · 8K E
+Horizon Amplifier LV 0+12% Matter production per level.5M M · 25K E
+RESET · ASCEND · RETURN
+UNIVERSAL COLLAPSE
+AVAILABLE
+Collapse compresses this universe into Dark Matter. Everything resets: Matter, Energy, generators, temporary Research, Beacon construction and all current-run unlocks. Only your Dark Matter balance and upgrades purchased with Dark Matter survive.
+DARK MATTER GAIN01 Dark Matter per 1M Matter produced; gains grow with the square root of your universe's output.
+COLLAPSE THIS UNIVERSE
+PERMANENT LAWS
+MEMORIES OF THE VOID
+0 available
+These are the only upgrades that survive a Collapse. Invest Dark Matter to make the next universe stronger.
+Press and hold to buy multiple levels, while you can afford them.
+Gravity Well LV 0+12% Matter production per level. Permanent.1 DM
+Dark Lens LV 0+6% production per level. Permanent.2 DM
+Event Horizon LV 0+1 Matter per manual pulse per level. Permanent.1 DM
+Void Seed LV 0Start each new universe with 1,000 Matter per level.3 DM
+Genesis Spark LV 0Start each new universe with 2 Energy per level.4 DM
+Dark Resonance LV 0+1.5% production per owned generator, per level. Permanent.6 DM
+Deep Memory LV 0+2 hours of offline production per level, up to 24 hours.3 DM
+OBSERVATION LOG
+COSMIC RECORDS
+LIFETIME MATTER0
+THIS UNIVERSE0
+ALL-TIME PULSES0
+COLLAPSES0
+BEACON PHASE0 / 4
+PLAY TIME0s
+VOID LOG
+The universe is silent.
+SAVE NOWEXPORT SAVERESET ALL DATA
+IMPORT SAVE
+THE VOID · BUILD 0.4LOCAL SAVE ACTIVEINSTALL APP
