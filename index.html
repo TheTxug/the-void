@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090911">
+  <meta name="description" content="THE VOID — a dark incremental journey from nothing to everything.">
+  <title>THE VOID — Incremental Game</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PROJECT 001 · INCREMENTAL EXPERIMENT</p>
+        <h1>THE <span>VOID</span></h1>
+        <p class="tagline">A journey from nothing to everything.</p>
+      </div>
+      <div class="universe">UNIVERSE <strong id="cycle">#1</strong></div>
+    </header>
+
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">PRIMARY RESOURCE</p>
+        <h2>MATTER</h2>
+        <div class="resource-value" id="matter">0</div>
+        <p class="subline"><span id="matterRate">0</span> matter / second</p>
+      </div>
+      <button class="singularity" id="collect" aria-label="Generate matter">
+        <span class="singularity-core"></span>
+      </button>
+      <p class="tap-hint">TAP THE SINGULARITY TO GENERATE MATTER</p>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="milestoneLabel">ENERGY UNLOCK</span><span id="milestoneValue">0 / 500</span></div>
+        <div class="progress"><div id="milestoneBar"></div></div>
+      </div>
+    </section>
+
+    <section class="resource-grid">
+      <article class="panel resource-card"><p class="eyebrow">SECONDARY RESOURCE</p><h3>ENERGY</h3><strong id="energy">0</strong><small id="energyRate">0 / sec</small></article>
+      <article class="panel resource-card"><p class="eyebrow">PRESTIGE RESOURCE</p><h3>DARK MATTER</h3><strong id="darkMatter">0</strong><small id="darkBonus">+0% production</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Game sections">
+      <button class="tab active" data-tab="generators">Generators</button>
+      <button class="tab" data-tab="research">Research</button>
+      <button class="tab" data-tab="collapse">Collapse</button>
+      <button class="tab" data-tab="records">Records</button>
+    </nav>
+
+    <section class="panel tab-panel" id="panel-generators">
+      <div class="section-heading"><div><p class="eyebrow">AUTOMATION</p><h2>MATTER GENERATORS</h2></div><span class="pill" id="generatorCount">0 owned</span></div>
+      <p class="description">Build machines that extract matter from the void. Each purchase increases the cost of the next unit.</p>
+      <div class="upgrade-list">
+        <button class="upgrade" id="buyExtractor"><span><b>01 · Matter Extractor</b><small>Produces 1 Matter per second</small></span><strong><span id="extractorCost">10</span> M</strong></button>
+        <button class="upgrade" id="buyHarvester"><span><b>02 · Void Harvester</b><small>Produces 8 Matter per second</small></span><strong><span id="harvesterCost">100</span> M</strong></button>
+        <button class="upgrade" id="buyReactor"><span><b>03 · Dark Reactor</b><small>Produces 50 Matter per second</small></span><strong><span id="reactorCost">1,000</span> M</strong></button>
+      </div>
+      <p class="footnote" id="generatorSummary">0 extractors · 0 harvesters · 0 reactors</p>
+    </section>
+
+    <section class="panel tab-panel hidden" id="panel-research">
+      <div class="section-heading"><div><p class="eyebrow">KNOWLEDGE IS POWER</p><h2>RESEARCH</h2></div><span class="pill" id="researchStatus">LOCKED</span></div>
+      <p class="description">Energy unlocks the first layer of research. Spend it to improve the efficiency of your universe.</p>
+      <div class="upgrade-list">
+        <button class="upgrade" id="convertEnergy"><span><b>Energy Conversion</b><small>Convert 100 Matter into 1 Energy</small></span><strong>100 M</strong></button>
+        <button class="upgrade" id="buyCore"><span><b>Energy Core</b><small>+50% production per core</small></span><strong>5 E</strong></button>
+        <button class="upgrade" id="buyEfficiency"><span><b>Quantum Efficiency</b><small>+10% production per level</small></span><strong><span id="efficiencyCost">10</span> E</strong></button>
+      </div>
+      <p class="footnote" id="researchHint">Accumulate 500 Matter to reveal Energy research.</p>
+    </section>
+
+    <section class="panel tab-panel hidden" id="panel-collapse">
+      <p class="eyebrow">UNIVERSAL RESET</p><h2>COLLAPSE</h2>
+      <p class="description">End this universe and condense its accumulated matter into Dark Matter. Your permanent power survives the collapse.</p>
+      <div class="gain-card"><span class="eyebrow">POTENTIAL DARK MATTER</span><strong id="collapseGain">0</strong><small>Based on total Matter generated this universe.</small></div>
+      <button class="primary-button" id="collapseButton" disabled>COLLAPSE THIS UNIVERSE</button>
+      <p class="footnote">Requires at least 10,000 total Matter. Generators, Energy and research reset. Dark Matter remains.</p>
+    </section>
+
+    <section class="panel tab-panel hidden" id="panel-records">
+      <p class="eyebrow">OBSERVATION LOG</p><h2>COSMIC RECORDS</h2>
+      <div class="records-grid">
+        <div><small>TOTAL MATTER</small><b id="recordMatter">0</b></div>
+        <div><small>MANUAL TAPS</small><b id="recordTaps">0</b></div>
+        <div><small>COLLAPSES</small><b id="recordCollapses">0</b></div>
+        <div><small>PLAY TIME</small><b id="recordTime">0s</b></div>
+      </div>
+      <h3 class="log-title">VOID LOG</h3><div class="log" id="log">The universe is silent.</div>
+      <div class="record-actions"><button class="secondary-button" id="saveButton">SAVE NOW</button><button class="secondary-button" id="exportButton">EXPORT SAVE</button><button class="secondary-button danger" id="resetButton">RESET ALL DATA</button></div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button class="secondary-button import-button" id="importButton">IMPORT SAVE</button>
+    </section>
+
+    <footer><span>THE VOID · BUILD 0.2</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
