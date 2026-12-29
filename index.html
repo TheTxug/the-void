@@ -1,169 +1,136 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#020304">
-  <meta name="description" content="THE VOID — a slow incremental journey through a dark universe.">
-  <title>THE VOID — Incremental Game</title>
+  <meta name="theme-color" content="#050809">
+  <meta name="description" content="THE VOID — uma viagem incremental pela evolução e pelos destinos possíveis do Universo.">
+  <title>THE VOID — Cosmic Evolution</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">A COSMIC IDLE EXPERIMENT</p>
-        <h1>THE <span>VOID</span></h1>
-        <p class="tagline">Nothing is stable. Everything is waiting.</p>
-      </div>
-      <div class="universe">UNIVERSE<strong id="cycle">#1</strong></div>
-    </header>
+<main class="app">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">A COSMOLOGICAL EVOLUTION EXPERIMENT</p>
+      <h1>THE <span>VOID</span></h1>
+      <p class="tagline">From the first moments to the final fate of reality.</p>
+    </div>
+    <div class="universe-mark"><span>UNIVERSE</span><strong id="universeNumber">#1</strong><small id="multiverseNumber">1 universe observed</small></div>
+  </header>
 
-    <section class="hero panel">
-      <div class="hero-topline"><span class="eyebrow">PRIMARY RESOURCE</span><span class="system-state"><i></i> SYSTEM STABLE</span></div>
-      <h2>MATTER</h2>
-      <div class="resource-value" id="matter">0</div>
-      <p class="subline"><span id="matterRate">0</span> matter / second</p>
-      <button class="singularity" id="collect" aria-label="Press and hold to generate Matter"><span class="singularity-ring ring-one"></span><span class="singularity-ring ring-two"></span><span class="singularity-core"></span></button>
-      <p class="tap-hint">HOLD THE EVENT HORIZON · +<span id="clickPower">1</span> MATTER / PULSE</p>
-    </section>
+  <section class="hero panel">
+    <div class="hero-topline"><span class="eyebrow" id="eraNumber">ERA 00 · PRIMORDIAL</span><span class="system-state"><i></i><span id="systemState">EVOLVING</span></span></div>
+    <p class="hero-era" id="heroEra">The primordial universe</p>
+    <p class="hero-age" id="heroAge">t ≪ 1 second</p>
+    <div class="resource-label">COSMIC POTENTIAL <span class="abstract-tag">ABSTRACT SIMULATION RESOURCE</span></div>
+    <div class="resource-value" id="potential">0</div>
+    <p class="subline"><span id="potentialRate">0</span> potential / second</p>
+    <button class="cosmic-core" id="fluctuate" aria-label="Generate cosmic potential"><span class="core-halo halo-a"></span><span class="core-halo halo-b"></span><span class="core-light"></span></button>
+    <p class="tap-hint">OBSERVE A QUANTUM FLUCTUATION · +<span id="clickPower">1</span></p>
+  </section>
 
-    <section class="directive panel" aria-live="polite">
-      <div class="directive-heading"><p class="eyebrow">PRIMARY DIRECTIVE</p><span class="directive-step" id="directiveStep">STAGE 01</span></div>
-      <h2 id="directiveTitle">Stabilise the universe</h2>
-      <p id="directiveText">Gather Matter to unlock the systems needed to build the Beacon and transmit the First Signal.</p>
-      <div class="progress-label"><span id="directiveLabel">NEXT: ENERGY SYSTEMS</span><strong id="directiveValue">0 / 25K</strong></div>
-      <div class="progress"><div id="directiveBar"></div></div>
-      <p class="directive-foot" id="directiveFoot">Long-term objective: construct the Beacon. Collapse will reset this universe; only Dark Matter and its permanent upgrades survive.</p>
-    </section>
+  <section class="directive panel" aria-live="polite">
+    <div class="directive-heading"><p class="eyebrow">CURRENT DIRECTIVE</p><span class="directive-step" id="directiveStep">STAGE 01</span></div>
+    <h2 id="directiveTitle">Seed the first fluctuations</h2>
+    <p id="directiveText">Explore the primordial state and establish the first physical structures.</p>
+    <div class="progress-label"><span id="directiveLabel">NEXT COSMIC TRANSITION</span><strong id="directiveValue">0 / 40</strong></div>
+    <div class="progress"><div id="directiveBar"></div></div>
+    <p class="directive-foot" id="directiveFoot">The shared cosmic chronology begins here. Alternative futures are investigated much later.</p>
+  </section>
 
-    <section class="resource-grid" id="secondaryResources" hidden>
-      <article class="panel resource-card" id="energyResourceCard" hidden><div class="resource-heading"><span class="resource-dot energy-dot"></span><p class="eyebrow">SECONDARY RESOURCE</p></div><h3>ENERGY</h3><strong id="energy">0</strong><small><span id="energyRate">0</span> / sec</small></article>
-      <article class="panel resource-card" id="darkResourceCard" hidden><div class="resource-heading"><span class="resource-dot dark-dot"></span><p class="eyebrow">PRESTIGE RESOURCE</p></div><h3>DARK MATTER</h3><strong id="darkMatter">0</strong><small id="darkBonus">Permanent laws: +0%</small></article>
-    </section>
+  <section class="resource-grid" id="resourceGrid" aria-label="Cosmic resources"></section>
 
-    <nav class="tabs" aria-label="Game sections">
-      <button class="tab active" data-tab="generators">Generators</button>
-      <button class="tab hidden" data-tab="energy" id="tab-energy">Energy <span class="new-badge" id="new-energy" hidden>NEW</span></button>
-      <button class="tab hidden" data-tab="research" id="tab-research">Research <span class="new-badge" id="new-research" hidden>NEW</span></button>
-      <button class="tab hidden" data-tab="beacon" id="tab-beacon">The Beacon <span class="new-badge" id="new-beacon" hidden>NEW</span></button>
-      <button class="tab hidden" data-tab="collapse" id="tab-collapse">Collapse <span class="new-badge" id="new-collapse" hidden>NEW</span></button>
-      <button class="tab" data-tab="records">Records</button>
-    </nav>
+  <nav class="tabs" aria-label="Game sections">
+    <button class="tab active" data-tab="evolution">Evolution</button>
+    <button class="tab" data-tab="structures">Structures</button>
+    <button class="tab hidden" data-tab="physics" id="tab-physics">Physics <span class="new-badge" id="new-physics" hidden>NEW</span></button>
+    <button class="tab hidden" data-tab="fate" id="tab-fate">Cosmic Fate <span class="new-badge" id="new-fate" hidden>NEW</span></button>
+    <button class="tab hidden" data-tab="multiverse" id="tab-multiverse">Multiverse <span class="new-badge" id="new-multiverse" hidden>NEW</span></button>
+    <button class="tab" data-tab="archive">Archive</button>
+  </nav>
 
-    <section class="panel tab-panel" id="panel-generators">
-      <div class="section-heading"><div><p class="eyebrow">AUTOMATION NETWORK</p><h2>MATTER GENERATORS</h2></div><span class="pill" id="generatorCount">0 owned</span></div>
-      <p class="description">Each machine draws matter from the dark. Generator types support one another, while Research increases the output of the entire network.</p>
-      <div class="synergy-strip"><span>NETWORK RESONANCE</span><strong id="networkBonus">+0%</strong><span id="networkCount">0 machines online</span></div>
-      <p class="hold-hint"><span class="hold-icon">↻</span> Press and hold any upgrade to keep buying while you can afford it.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyExtractor"><span><b>01 · Matter Extractor</b><small>Draws <em>0.25 Matter / sec</em> from local space.</small></span><strong><span id="extractorCost">25</span> M</strong></button>
-        <button class="upgrade hidden" id="buyHarvester"><span><b>02 · Void Harvester</b><small>Draws <em>3 Matter / sec</em> and improves Extractors.</small></span><strong><span id="harvesterCost">400</span> M</strong></button>
-        <button class="upgrade hidden" id="buyReactor"><span><b>03 · Dark Reactor</b><small>Draws <em>18 Matter / sec</em> and improves Harvesters.</small></span><strong><span id="reactorCost">7K</span> M</strong></button>
-        <button class="upgrade hidden" id="buyFurnace"><span><b>04 · Void Furnace</b><small>Draws <em>110 Matter / sec</em> and improves Reactors.</small></span><strong><span id="furnaceCost">150K</span> M</strong></button>
-        <button class="upgrade hidden" id="buyRiftEngine"><span><b>05 · Rift Engine</b><small>Draws <em>700 Matter / sec</em> and a trace of Energy.</small></span><strong><span id="riftCost">4M</span> M</strong></button>
-        <button class="upgrade hidden" id="buySingularityAnchor"><span><b>06 · Singularity Anchor</b><small>Draws <em>4,500 Matter / sec</em> and amplifies the full network.</small></span><strong><span id="anchorCost">120M</span> M</strong></button>
-      </div>
-      <p class="footnote" id="generatorSummary">0 extractors · 0 harvesters · 0 reactors · 0 furnaces · 0 rift engines · 0 anchors</p>
-    </section>
+  <section class="panel tab-panel" id="panel-evolution">
+    <div class="section-heading"><div><p class="eyebrow">THE COSMIC TIMELINE</p><h2 id="timelineHeading">A universe in the making</h2></div><span class="pill" id="timelineProgress">0 / 16</span></div>
+    <p class="description" id="eraDescription">A hot, dense early state. The earliest moments remain beyond the reach of fully tested physics.</p>
+    <div class="science-line"><span class="science-status" id="scienceStatus">THEORETICAL FRONTIER</span><span id="scienceNote">The earliest epoch is not yet fully understood.</span></div>
+    <div class="next-event">
+      <div class="event-top"><span class="eyebrow">NEXT TRANSITION</span><span class="event-time" id="nextAge">~10⁻⁶ seconds</span></div>
+      <h3 id="nextTitle">Hadronisation</h3>
+      <p id="nextDescription">Quarks become confined inside protons, neutrons and other hadrons as the universe cools.</p>
+      <div class="requirements" id="epochRequirements"></div>
+      <button class="primary-button" id="advanceEpoch" disabled>ADVANCE COSMIC TIME</button>
+    </div>
+    <div class="timeline-list" id="timelineList"></div>
+  </section>
 
-    <section class="panel tab-panel hidden" id="panel-energy">
-      <div class="section-heading"><div><p class="eyebrow">POWER THE IMPOSSIBLE</p><h2>ENERGY SYSTEMS</h2></div><span class="pill" id="energyStatus">ONLINE</span></div>
-      <p class="description">Energy is scarce. Compress Matter into Energy, then invest it in infrastructure that generates power and strengthens the production network.</p>
-      <div class="conversion-card">
-        <div><span class="eyebrow">MATTER CONVERSION</span><strong>1,500 M <span>→</span> 1 E</strong><small>Convert stored Matter into usable Energy.</small></div>
-        <div class="conversion-actions"><button class="secondary-button" id="convertOne">+1 E</button><button class="secondary-button" id="convertTen">+10 E</button><button class="secondary-button" id="convertMax">MAX</button></div>
-      </div>
-      <div class="section-heading sub-heading"><div><p class="eyebrow">ENERGY PRODUCTION</p><h3>POWER INFRASTRUCTURE</h3></div><span class="pill" id="energyInfrastructure">0 installed</span></div>
-      <p class="hold-hint">Each purchase has a compounding cost. Hold to purchase repeatedly.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyCapacitor"><span><b>Void Capacitor</b><small>Generates <em>0.015 Energy / sec</em> and +2% Matter production.</small></span><strong><span id="capacitorCost">25</span> E</strong></button>
-        <button class="upgrade hidden" id="buyFluxCoil"><span><b>Flux Induction Coil</b><small>Generates <em>0.045 Energy / sec</em> and +8% Matter production.</small></span><strong><span id="fluxCoilCost">250</span> E</strong></button>
-        <button class="upgrade hidden" id="buyVacuumBattery"><span><b>Vacuum Battery</b><small>Generates <em>0.12 Energy / sec</em> and +15% Matter production.</small></span><strong><span id="vacuumBatteryCost">1.2K</span> E</strong></button>
-        <button class="upgrade hidden" id="buyQuantumConduit"><span><b>Quantum Conduit</b><small>Generates <em>0.35 Energy / sec</em> and +25% Matter production.</small></span><strong><span id="quantumConduitCost">6K</span> E</strong></button>
-      </div>
-    </section>
+  <section class="panel tab-panel hidden" id="panel-structures">
+    <div class="section-heading"><div><p class="eyebrow">COSMIC ASSEMBLY</p><h2>STRUCTURES & PROCESSES</h2></div><span class="pill" id="structureCount">0 active</span></div>
+    <p class="description">Develop the physical processes that transform a nearly uniform early universe into an immense hierarchy of structures. Hold any purchase to build repeatedly while resources last.</p>
+    <div class="upgrade-list" id="structureList"></div>
+  </section>
 
-    <section class="panel tab-panel hidden" id="panel-research">
-      <div class="section-heading"><div><p class="eyebrow">UNDERSTAND THE DARK</p><h2>RESEARCH</h2></div><span class="pill" id="researchStatus">AVAILABLE</span></div>
-      <p class="description">Research upgrades are temporary laws of this universe. They combine with your generator mix and Energy infrastructure. Every Collapse erases them.</p>
-      <p class="hold-hint">Research can be repeated. Press and hold to invest Energy while available.</p>
-      <div class="upgrade-list research-list">
-        <button class="upgrade" id="buyGravitation"><span><b>Gravitational Compression <i class="level-label" id="gravitationLevel">LV 0</i></b><small>+12% production per level.</small></span><strong><span id="gravitationCost">80</span> E</strong></button>
-        <button class="upgrade hidden" id="buyResonance"><span><b>Harmonic Resonance <i class="level-label" id="resonanceLevel">LV 0</i></b><small>+1.2% production per owned generator, per level.</small></span><strong><span id="resonanceCost">180</span> E</strong></button>
-        <button class="upgrade hidden" id="buyEntanglement"><span><b>Particle Entanglement <i class="level-label" id="entanglementLevel">LV 0</i></b><small>+2.5% production per generator tier owned, per level.</small></span><strong><span id="entanglementCost">500</span> E</strong></button>
-        <button class="upgrade hidden" id="buySiphon"><span><b>Zero-Point Siphon <i class="level-label" id="siphonLevel">LV 0</i></b><small>Extracts Energy from production. +0.000004 E/sec per Matter/sec, per level.</small></span><strong><span id="siphonCost">300</span> E</strong></button>
-        <button class="upgrade hidden" id="buyVacuumFluctuation"><span><b>Vacuum Fluctuations <i class="level-label" id="vacuumFluctuationLevel">LV 0</i></b><small>+5% Matter production and +0.02 Energy/sec per level.</small></span><strong><span id="vacuumFluctuationCost">1.8K</span> E</strong></button>
-        <button class="upgrade hidden" id="buyRiftCartography"><span><b>Rift Cartography <i class="level-label" id="riftCartographyLevel">NOT LEARNED</i></b><small>Maps the fracture and unlocks Rift Engines.</small></span><strong>5K E</strong></button>
-        <button class="upgrade hidden" id="buyMatterInversion"><span><b>Matter Inversion <i class="level-label" id="matterInversionLevel">LV 0</i></b><small>Converts a fraction of production into Energy and unlocks Singularity Anchors.</small></span><strong><span id="matterInversionCost">20K</span> E</strong></button>
-      </div>
-    </section>
+  <section class="panel tab-panel hidden" id="panel-physics">
+    <div class="section-heading"><div><p class="eyebrow">SCIENTIFIC INVESTIGATION</p><h2>PHYSICS & RESEARCH</h2></div><span class="pill" id="researchCount">0 discoveries</span></div>
+    <p class="description">Research improves the current universe and opens new mechanisms. Some questions are well constrained; others remain active scientific hypotheses.</p>
+    <div class="upgrade-list" id="researchList"></div>
+  </section>
 
-    <section class="panel tab-panel hidden" id="panel-beacon">
-      <div class="section-heading"><div><p class="eyebrow">LONG-TERM OBJECTIVE</p><h2>THE FIRST SIGNAL</h2></div><span class="pill" id="beaconProgress">0 / 4</span></div>
-      <p class="description">Build the Beacon and transmit a signal beyond the event horizon. Every phase is assembled within a single universe. Collapse destroys unfinished construction; prepare before you ascend.</p>
-      <div class="beacon-visual" id="beaconVisual"><div class="beacon-core"></div><div class="beacon-orbit orbit-a"></div><div class="beacon-orbit orbit-b"></div><span>NO SIGNAL DETECTED</span></div>
-      <div class="phase-track" id="phaseTrack"><div class="phase-step"><i>01</i><span>Core</span></div><div class="phase-step"><i>02</i><span>Rift</span></div><div class="phase-step"><i>03</i><span>Beacon</span></div><div class="phase-step"><i>04</i><span>Signal</span></div></div>
-      <div class="project-card">
-        <div class="project-top"><div><span class="eyebrow" id="projectPhase">PHASE 01</span><h3 id="projectName">Stabilise the Core</h3></div><span class="project-state" id="projectState">INCOMPLETE</span></div>
-        <p class="project-description" id="projectDescription">Anchor the singularity so it can hold a stable shape.</p>
-        <div class="cost-list">
-          <div class="cost-row"><span>Matter</span><strong id="projectMatter">1M</strong><span id="projectMatterHave">0 / 1M</span></div>
-          <div class="cost-row"><span>Energy</span><strong id="projectEnergy">2K</strong><span id="projectEnergyHave">0 / 2K</span></div>
-          <div class="cost-row"><span>Dark Matter</span><strong id="projectDark">3</strong><span id="projectDarkHave">0 / 3</span></div>
-        </div>
-        <button class="primary-button" id="buildBeacon" disabled>CONTRIBUTE RESOURCES</button>
-      </div>
-      <p class="footnote" id="beaconHint">Complete all four phases in this universe. An unfinished Beacon is lost on Collapse.</p>
-      <div class="section-heading sub-heading"><div><p class="eyebrow">TEMPORARY ENGINEERING</p><h3>BEACON SYSTEMS</h3></div><span class="pill" id="beaconSystems">0 installed</span></div>
-      <p class="description">Tune the structure before transmission. These systems amplify this universe only and are lost on Collapse.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyResonantFrame"><span><b>Resonant Frame <i class="level-label" id="resonantFrameLevel">LV 0</i></b><small>+6% Matter production per level.</small></span><strong><span id="resonantFrameMatterCost">400K</span> M · <span id="resonantFrameEnergyCost">2K</span> E</strong></button>
-        <button class="upgrade" id="buySignalArray"><span><b>Signal Array <i class="level-label" id="signalArrayLevel">LV 0</i></b><small>Generates +0.08 Energy / sec per level.</small></span><strong><span id="signalArrayMatterCost">1.5M</span> M · <span id="signalArrayEnergyCost">8K</span> E</strong></button>
-        <button class="upgrade" id="buyHorizonAmplifier"><span><b>Horizon Amplifier <i class="level-label" id="horizonAmplifierLevel">LV 0</i></b><small>+12% Matter production per level.</small></span><strong><span id="horizonAmplifierMatterCost">5M</span> M · <span id="horizonAmplifierEnergyCost">25K</span> E</strong></button>
-      </div>
-    </section>
+  <section class="panel tab-panel hidden" id="panel-fate">
+    <div class="section-heading"><div><p class="eyebrow">THE FAR FUTURE</p><h2>CHOOSE A COSMIC FATE</h2></div><span class="pill" id="fateStatus">NOT REACHED</span></div>
+    <p class="description">A universe follows the common chronology first. Once its late evolution is reached, one investigated model can define its ending. No speculative route is presented as the established fate of our own universe.</p>
+    <div class="fate-current" id="fateCurrent"></div>
+    <div class="fate-list" id="fateList"></div>
+    <div class="fate-condition" id="fateCondition"></div>
+    <button class="primary-button danger-button" id="completeFate" disabled>COMPLETE THIS COSMIC FATE</button>
+    <p class="footnote">Completing a fate ends the current universe, grants Primordial Seeds and opens another universe. Only multiversal laws, discoveries and the archive persist.</p>
+  </section>
 
-    <section class="panel tab-panel hidden" id="panel-collapse">
-      <div class="section-heading"><div><p class="eyebrow">RESET · ASCEND · RETURN</p><h2>UNIVERSAL COLLAPSE</h2></div><span class="pill" id="collapseStatus">AVAILABLE</span></div>
-      <p class="description">Collapse compresses this universe into Dark Matter. Everything resets: Matter, Energy, generators, temporary Research, Beacon construction and all current-run unlocks. Only your Dark Matter balance and upgrades purchased with Dark Matter survive.</p>
-      <div class="gain-card"><span class="eyebrow">DARK MATTER GAIN</span><strong id="collapseGain">0</strong><small>1 Dark Matter per 1M Matter produced; gains grow with the square root of your universe's output.</small></div>
-      <button class="primary-button" id="collapseButton" disabled>COLLAPSE THIS UNIVERSE</button>
-      <div class="section-heading sub-heading"><div><p class="eyebrow">PERMANENT LAWS</p><h3>MEMORIES OF THE VOID</h3></div><span class="pill" id="darkBank">0 available</span></div>
-      <p class="description">These are the only upgrades that survive a Collapse. Invest Dark Matter to make the next universe stronger.</p>
-      <p class="hold-hint">Press and hold to buy multiple levels, while you can afford them.</p>
-      <div class="upgrade-list">
-        <button class="upgrade" id="buyGravityWell"><span><b>Gravity Well <i class="level-label" id="gravityWellLevel">LV 0</i></b><small>+12% Matter production per level. Permanent.</small></span><strong><span id="gravityWellCost">1</span> DM</strong></button>
-        <button class="upgrade" id="buyDarkLens"><span><b>Dark Lens <i class="level-label" id="darkLensLevel">LV 0</i></b><small>+6% production per level. Permanent.</small></span><strong><span id="darkLensCost">2</span> DM</strong></button>
-        <button class="upgrade" id="buyEventHorizon"><span><b>Event Horizon <i class="level-label" id="eventHorizonLevel">LV 0</i></b><small>+1 Matter per manual pulse per level. Permanent.</small></span><strong><span id="eventHorizonCost">1</span> DM</strong></button>
-        <button class="upgrade" id="buyVoidSeed"><span><b>Void Seed <i class="level-label" id="voidSeedLevel">LV 0</i></b><small>Start each new universe with 1,000 Matter per level.</small></span><strong><span id="voidSeedCost">3</span> DM</strong></button>
-        <button class="upgrade" id="buyGenesisSpark"><span><b>Genesis Spark <i class="level-label" id="genesisSparkLevel">LV 0</i></b><small>Start each new universe with 2 Energy per level.</small></span><strong><span id="genesisSparkCost">4</span> DM</strong></button>
-        <button class="upgrade" id="buyDarkResonance"><span><b>Dark Resonance <i class="level-label" id="darkResonanceLevel">LV 0</i></b><small>+1.5% production per owned generator, per level. Permanent.</small></span><strong><span id="darkResonanceCost">6</span> DM</strong></button>
-        <button class="upgrade" id="buyDeepMemory"><span><b>Deep Memory <i class="level-label" id="deepMemoryLevel">LV 0</i></b><small>+2 hours of offline production per level, up to 24 hours.</small></span><strong><span id="deepMemoryCost">3</span> DM</strong></button>
-      </div>
-    </section>
+  <section class="panel tab-panel hidden" id="panel-multiverse">
+    <div class="section-heading"><div><p class="eyebrow">BEYOND A SINGLE COSMOS</p><h2>THE MULTIVERSE</h2></div><span class="pill" id="seedBalance">0 seeds</span></div>
+    <p class="description">Each completed universe adds to the Multiverse Count. Its accumulated resonance accelerates future development, while Primordial Seeds let you tune the initial conditions of new universes.</p>
+    <div class="multiverse-summary">
+      <div><small>UNIVERSES COMPLETED</small><strong id="universesCompleted">0</strong></div>
+      <div><small>CROSS-UNIVERSE RESONANCE</small><strong id="multiverseBonus">+0%</strong></div>
+      <div><small>FATES DOCUMENTED</small><strong id="fatesDocumented">0</strong></div>
+    </div>
+    <h3 class="subsection-title">FUNDAMENTAL CONSTANTS</h3>
+    <p class="description">Permanent changes to the conditions under which the next universe develops.</p>
+    <div class="upgrade-list" id="metaList"></div>
+    <h3 class="subsection-title">MULTIVERSE THEORIES</h3>
+    <div class="upgrade-list" id="multiverseResearchList"></div>
+  </section>
 
-    <section class="panel tab-panel hidden" id="panel-records">
-      <p class="eyebrow">OBSERVATION LOG</p><h2>COSMIC RECORDS</h2>
-      <div class="records-grid">
-        <div><small>LIFETIME MATTER</small><b id="recordLifetime">0</b></div>
-        <div><small>THIS UNIVERSE</small><b id="recordMatter">0</b></div>
-        <div><small>ALL-TIME PULSES</small><b id="recordTaps">0</b></div>
-        <div><small>COLLAPSES</small><b id="recordCollapses">0</b></div>
-        <div><small>BEACON PHASE</small><b id="recordBeacon">0 / 4</b></div>
-        <div><small>PLAY TIME</small><b id="recordTime">0s</b></div>
-      </div>
-      <h3 class="log-title">VOID LOG</h3><div class="log" id="log">The universe is silent.</div>
-      <div class="record-actions"><button class="secondary-button" id="saveButton">SAVE NOW</button><button class="secondary-button" id="exportButton">EXPORT SAVE</button><button class="secondary-button danger" id="resetButton">RESET ALL DATA</button></div>
-      <input type="file" id="importFile" accept="application/json" hidden>
-      <button class="secondary-button import-button" id="importButton">IMPORT SAVE</button>
-    </section>
+  <section class="panel tab-panel hidden" id="panel-archive">
+    <p class="eyebrow">OBSERVATION LOG</p><h2>COSMIC ARCHIVE</h2>
+    <p class="description">A record of the current universe, previous cosmic fates and the scientific ideas that informed this simulation.</p>
+    <div class="records-grid">
+      <div><small>LIFETIME POTENTIAL</small><b id="recordPotential">0</b></div>
+      <div><small>THIS UNIVERSE</small><b id="recordRunPotential">0</b></div>
+      <div><small>UNIVERSES</small><b id="recordUniverses">1</b></div>
+      <div><small>FATES COMPLETED</small><b id="recordFates">0</b></div>
+      <div><small>MANUAL FLUCTUATIONS</small><b id="recordPulses">0</b></div>
+      <div><small>PLAY TIME</small><b id="recordTime">0s</b></div>
+    </div>
+    <h3 class="subsection-title">MULTIVERSE HISTORY</h3><div class="log" id="fateLog">No cosmic fate has been completed.</div>
+    <h3 class="subsection-title">SCIENTIFIC FRAMEWORK</h3>
+    <div class="science-notes">
+      <article><span class="science-status established">WELL ESTABLISHED</span><h3>Hot Big Bang chronology</h3><p>Expansion and cooling, primordial light-element formation, recombination and the cosmic microwave background provide a well-tested backbone. The first stars and early galaxies are increasingly constrained by observations.</p><a href="https://science.nasa.gov/universe/overview/" target="_blank" rel="noopener">NASA · Overview of the Universe ↗</a></article>
+      <article><span class="science-status established">OBSERVATION + THEORY</span><h3>Cosmic dawn and galaxy assembly</h3><p>The timing and properties of the first stars are still being refined. Dark matter is central to structure-formation models, although its particle nature remains unknown.</p><a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-were-the-first-stars-like/" target="_blank" rel="noopener">NASA / Webb · The first stars ↗</a></article>
+      <article><span class="science-status hypothesis">ACTIVE HYPOTHESIS</span><h3>Inflation and dark energy</h3><p>Inflation is a leading explanation for several features of the early universe, but its physical mechanism is not established. Dark energy describes the observed accelerated expansion; its nature is unknown.</p><a href="https://www.esa.int/Science_Exploration/Space_Science/Planck" target="_blank" rel="noopener">ESA · Planck mission ↗</a></article>
+      <article><span class="science-status speculative">SPECULATIVE MODELS</span><h3>Alternative cosmic futures</h3><p>Big Rip, vacuum decay, bouncing and cyclic cosmologies, ekpyrotic models and conformal cyclic cosmology are explored as theoretical possibilities, not predictions on equal footing with the hot Big Bang model.</p><a href="https://link.springer.com/article/10.1007/s41114-025-00058-z" target="_blank" rel="noopener">Review · Cosmology using numerical relativity ↗</a></article>
+      <article><span class="science-status speculative">THEORETICAL FRAMEWORK</span><h3>Conformal cyclic cosmology</h3><p>Penrose's proposal connects successive aeons through an infinitely expanded future boundary. It does not require a conventional Big Crunch and remains controversial.</p><a href="https://link.springer.com/article/10.1007/s10838-024-09678-5" target="_blank" rel="noopener">Review · Conformal cyclic cosmology ↗</a></article>
+    </div>
+    <div class="record-actions"><button class="secondary-button" id="saveButton">SAVE NOW</button><button class="secondary-button" id="exportButton">EXPORT SAVE</button><button class="secondary-button" id="importButton">IMPORT SAVE</button><button class="secondary-button danger" id="resetButton">RESET ALL DATA</button></div>
+    <input type="file" id="importFile" accept="application/json" hidden>
+    <div class="log" id="gameLog">The universe is silent.</div>
+  </section>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-    <footer><span>THE VOID · BUILD 0.4</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
-  </main>
-  <script src="game.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <footer><span>THE VOID · BUILD 0.5</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
+</main>
+<script src="game.js"></script>
 </body>
 </html>

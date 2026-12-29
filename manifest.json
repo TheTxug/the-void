@@ -1,12 +1,12 @@
 {
-  "name": "THE VOID — Incremental Game",
+  "name": "THE VOID — Cosmic Evolution",
   "short_name": "THE VOID",
-  "description": "A slow incremental journey through a dark universe.",
+  "description": "A dark incremental journey through cosmic evolution, possible futures and the multiverse.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#020304",
-  "theme_color": "#020304",
+  "background_color": "#050809",
+  "theme_color": "#050809",
   "icons": [
     {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
