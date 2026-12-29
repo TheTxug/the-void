@@ -58,3 +58,6 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
 @media(hover:none){.settings-toggle{width:42px}.settings-toggle span{max-width:0;opacity:0}}
 @media(max-width:620px){.topbar-actions{gap:7px}.settings-dialog-inner{padding:18px}.settings-toggle{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.settings-toggle,.settings-toggle svg,.settings-toggle span,.settings-close{transition:none!important}}
+
+/* Keep the header controls clear of the title on narrow screens. */
+@media(max-width:620px){.topbar{flex-wrap:wrap;gap:12px}.topbar-actions{margin-left:auto}}
