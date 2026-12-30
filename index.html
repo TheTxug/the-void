@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050809">
-  <meta name="description" content="THE VOID — uma viagem incremental pela evolução e pelos destinos possíveis do Universo. Build 0.9.2.">
-  <title>THE VOID — Cosmic Evolution v0.9.2</title>
+  <meta name="description" content="OMNIA — The evolution of everything, from the first moments to the far future. Build 0.10.0.">
+  <title>OMNIA — The Evolution of Everything v0.10.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.9.2">
+  <link rel="stylesheet" href="style.css?v=0.10.0">
 </head>
 <body>
 <main class="app">
   <header class="topbar">
     <div>
-      <p class="eyebrow">A COSMOLOGICAL EVOLUTION EXPERIMENT</p>
-      <h1>THE <span>VOID</span></h1>
-      <p class="tagline">From the first moments to the final fate of reality.</p>
+      <p class="eyebrow">A COSMIC SIMULATION OF EVERYTHING</p>
+      <h1><span>OMNIA</span></h1>
+      <p class="tagline">The evolution of everything.</p>
     </div>
     <div class="topbar-actions">
       <div class="universe-mark"><span>UNIVERSE</span><strong id="universeNumber">#1</strong><small id="multiverseNumber">1 universe observed</small></div>
@@ -66,32 +66,7 @@
     <div class="science-line"><span class="science-status" id="scienceStatus">THEORETICAL FRONTIER</span><span id="scienceNote">The earliest epoch is not yet fully understood.</span></div>
     <section class="cosmic-atlas" aria-label="Visual evolution of the universe">
       <div class="atlas-heading"><div><p class="eyebrow">A LIVING COSMIC PORTRAIT</p><h3>The universe, as it takes shape</h3></div><span class="pill" id="visualStage">ERA 01 / 18</span></div>
-      <svg id="cosmicArtwork" class="cosmic-artwork" viewBox="0 0 760 310" role="img" aria-labelledby="artTitle artDesc" data-era="0">
-        <title id="artTitle">A visual timeline of cosmic evolution</title>
-        <desc id="artDesc">A layered scientific illustration that gains atoms, nebulae, stars, galaxies, black holes and the cosmic web as the player advances.</desc>
-        <defs>
-          <radialGradient id="artGlow"><stop offset="0" stop-color="#dce9e7" stop-opacity=".9"/><stop offset=".18" stop-color="#8eb2b2" stop-opacity=".35"/><stop offset="1" stop-color="#45676c" stop-opacity="0"/></radialGradient>
-          <radialGradient id="artNebulaGradient"><stop offset="0" stop-color="#b5c9c4" stop-opacity=".48"/><stop offset=".4" stop-color="#668c90" stop-opacity=".22"/><stop offset="1" stop-color="#263b42" stop-opacity="0"/></radialGradient>
-          <linearGradient id="artDisk"><stop offset="0" stop-color="#d6e2d9" stop-opacity=".08"/><stop offset=".45" stop-color="#c0d0c8" stop-opacity=".9"/><stop offset=".56" stop-color="#7e9da0" stop-opacity=".8"/><stop offset="1" stop-color="#3a5359" stop-opacity=".04"/></linearGradient>
-          <filter id="artBlur"><feGaussianBlur stdDeviation="17"/></filter>
-          <filter id="artSoft"><feGaussianBlur stdDeviation="4"/></filter>
-        </defs>
-        <rect width="760" height="310" rx="12" fill="#05090b"/>
-        <g opacity=".55" fill="#c5d6d3">
-          <circle cx="52" cy="42" r="1.2"/><circle cx="120" cy="95" r=".8"/><circle cx="180" cy="36" r="1"/><circle cx="245" cy="80" r=".8"/><circle cx="305" cy="28" r="1.1"/><circle cx="375" cy="70" r=".8"/><circle cx="430" cy="35" r="1"/><circle cx="504" cy="93" r="1.1"/><circle cx="584" cy="42" r=".8"/><circle cx="680" cy="70" r="1.1"/><circle cx="720" cy="34" r=".8"/><circle cx="90" cy="245" r=".8"/><circle cx="210" cy="260" r="1"/><circle cx="340" cy="230" r=".8"/><circle cx="470" cy="270" r="1.1"/><circle cx="610" cy="240" r=".8"/><circle cx="700" cy="265" r="1"/>
-        </g>
-        <g id="artPrimordial" class="art-layer revealed"><circle cx="380" cy="155" r="128" fill="url(#artGlow)"/><circle cx="380" cy="155" r="24" fill="#d5e0dc" opacity=".78" filter="url(#artSoft)"/><path d="M280 160 Q380 80 480 155 Q380 230 280 160Z" fill="none" stroke="#7c9fa0" stroke-opacity=".3" stroke-width="1.5"/></g>
-        <g id="artParticles" class="art-layer revealed" fill="#c4d6d1"><circle cx="345" cy="124" r="3"/><circle cx="412" cy="104" r="2"/><circle cx="430" cy="170" r="3"/><circle cx="360" cy="198" r="2"/><circle cx="300" cy="160" r="1.5"/><circle cx="470" cy="135" r="1.5"/><circle cx="390" cy="145" r="2.5"/></g>
-        <g id="artAtoms" class="art-layer" fill="none" stroke="#a6c2bf" stroke-width="1.5"><g transform="translate(270 140)"><circle r="15"/><ellipse rx="34" ry="13"/><ellipse rx="34" ry="13" transform="rotate(60)"/><circle r="3" fill="#c9d8d1"/></g><g transform="translate(475 183) scale(.8)"><circle r="15"/><ellipse rx="34" ry="13"/><ellipse rx="34" ry="13" transform="rotate(60)"/><circle r="3" fill="#c9d8d1"/></g></g>
-        <g id="artNebula" class="art-layer"><ellipse cx="380" cy="160" rx="240" ry="105" fill="url(#artNebulaGradient)"/><ellipse cx="310" cy="145" rx="100" ry="46" fill="#6d9394" opacity=".14" filter="url(#artBlur)"/><ellipse cx="505" cy="176" rx="125" ry="54" fill="#8b9b91" opacity=".13" filter="url(#artBlur)"/></g>
-        <g id="artStars" class="art-layer" fill="#dce9df"><circle cx="180" cy="138" r="4"/><circle cx="245" cy="210" r="3"/><circle cx="330" cy="70" r="3.5"/><circle cx="420" cy="220" r="4"/><circle cx="520" cy="120" r="3"/><circle cx="600" cy="190" r="4"/><circle cx="650" cy="130" r="2.5"/><g fill="#a8c6c1" opacity=".45" filter="url(#artSoft)"><circle cx="180" cy="138" r="15"/><circle cx="330" cy="70" r="14"/><circle cx="520" cy="120" r="14"/><circle cx="600" cy="190" r="16"/></g></g>
-        <g id="artGalaxy" class="art-layer" fill="none" stroke-linecap="round"><g transform="translate(390 150) rotate(-17)"><path d="M-150 0 C-100 -75 20 -90 135 -25 C190 10 105 85 10 90 C-85 95 -190 40 -135 -30 C-80 -95 70 -45 115 10" stroke="#7d9fa1" stroke-opacity=".7" stroke-width="4"/><path d="M-105 8 C-50 -43 50 -58 105 -9 C145 29 62 57 8 55 C-55 54 -112 24 -90 -10" stroke="#c4d4cc" stroke-opacity=".55" stroke-width="2"/><circle r="12" fill="#d0ded8" stroke="none"/></g></g>
-        <g id="artRemnants" class="art-layer"><circle cx="560" cy="140" r="36" fill="none" stroke="#9ab4b4" stroke-width="2" stroke-dasharray="5 8"/><circle cx="560" cy="140" r="13" fill="#020405" stroke="#d7e4dd" stroke-width="1.2"/><ellipse cx="560" cy="140" rx="62" ry="16" fill="none" stroke="#c6d6cb" stroke-width="5" opacity=".65" transform="rotate(-22 560 140)"/></g>
-        <g id="artQuasars" class="art-layer"><path d="M560 100 L560 16 M560 180 L560 286" stroke="#d4e4dc" stroke-opacity=".6" stroke-width="2"/><path d="M560 100 L560 16 M560 180 L560 286" stroke="#8eb2b5" stroke-opacity=".35" stroke-width="10" filter="url(#artSoft)"/><circle cx="560" cy="140" r="4" fill="#f0f3e8"/></g>
-        <g id="artWeb" class="art-layer" fill="none" stroke="#8aabad" stroke-opacity=".65" stroke-width="1.4"><path d="M35 55 L180 138 L310 72 L390 150 L520 120 L700 55 M50 255 L245 210 L390 150 L600 190 L715 255 M180 138 L245 210 M310 72 L330 70 M520 120 L600 190 M390 150 L470 250 M180 138 L95 235 M520 120 L650 130"/><g fill="#c3d6d1" stroke="none"><circle cx="180" cy="138" r="5"/><circle cx="310" cy="72" r="4"/><circle cx="390" cy="150" r="7"/><circle cx="520" cy="120" r="5"/><circle cx="600" cy="190" r="4"/><circle cx="245" cy="210" r="3"/></g></g>
-        <g id="artPlanets" class="art-layer"><circle cx="245" cy="208" r="22" fill="#5b7677" stroke="#b6c7bf" stroke-width="1"/><path d="M224 200 Q245 190 265 202 M230 219 Q247 212 261 219" fill="none" stroke="#a8bdb4" stroke-opacity=".55"/><circle cx="196" cy="180" r="6" fill="#c6d5ca"/><ellipse cx="245" cy="208" rx="42" ry="12" fill="none" stroke="#9dbab4" stroke-opacity=".5" transform="rotate(-15 245 208)"/></g>
-        <g id="artFarFuture" class="art-layer" fill="none" stroke="#91a8a6" stroke-opacity=".48"><circle cx="390" cy="150" r="95" stroke-dasharray="2 10"/><circle cx="390" cy="150" r="125" stroke-dasharray="1 13"/><path d="M250 150 Q390 20 530 150 Q390 280 250 150"/></g>
-      </svg>
+      <svg id="cosmicArtwork" class="cosmic-artwork" viewBox="0 0 760 310" role="img" aria-labelledby="artTitle artDesc" data-era="0"><title id="artTitle">OMNIA cosmic timeline</title><desc id="artDesc">A distinct scientific illustration for the current cosmological era.</desc><rect width="760" height="310" rx="12" fill="#05090b"/></svg>
       <p class="atlas-caption" id="visualCaption">Primordial fields and quantum fluctuations</p>
       <div class="atlas-legend"><span><i class="legend-dot particle"></i>Particles</span><span><i class="legend-dot stellar"></i>Stars & galaxies</span><span><i class="legend-dot structure"></i>Cosmic structures</span></div>
     </section>
@@ -108,13 +83,19 @@
 
   <section class="panel tab-panel hidden" id="panel-structures">
     <div class="section-heading"><div><p class="eyebrow">COSMIC ASSEMBLY</p><h2>STRUCTURES & PROCESSES</h2></div><span class="pill" id="structureCount">0 active</span></div>
-    <p class="description">Develop the physical processes that transform a nearly uniform early universe into an immense hierarchy of structures. Hold any purchase to build repeatedly while resources last.</p>
+    <p class="description">Develop the physical processes that transform a nearly uniform early universe into an immense hierarchy of structures. Each level compounds that structure’s output; hold any purchase to build repeatedly while resources last.</p>
+    <div class="structure-milestone" id="structureMilestone">
+      <div class="milestone-head"><p class="eyebrow">STRUCTURE MILESTONES</p><strong id="structureMilestoneLabel">0 LEVELS · 0 MILESTONES · +0% OUTPUT</strong></div>
+      <div class="milestone-track"><span id="structureMilestoneBar"></span></div>
+      <p class="milestone-copy" id="structureMilestoneCopy">Every 10 purchased Structure levels grants +1.5% to all production.</p>
+      <div class="milestone-tiers" id="structureMilestoneTiers"></div>
+    </div>
     <div class="upgrade-list" id="structureList"></div>
   </section>
 
   <section class="panel tab-panel hidden" id="panel-physics">
     <div class="section-heading"><div><p class="eyebrow">SCIENTIFIC INVESTIGATION</p><h2>PHYSICS & RESEARCH</h2></div><span class="pill" id="researchCount">0 discoveries</span></div>
-    <p class="description">Research improves the current universe and opens new mechanisms. Some questions are well constrained; others remain active scientific hypotheses.</p>
+    <p class="description">Research improves the current universe and opens new mechanisms. Discoveries persist through all era transitions within the same universe.</p>
     <div class="upgrade-list" id="researchList"></div>
   </section>
 
@@ -167,7 +148,7 @@
   <dialog class="content-dialog guide-dialog" id="guideDialog" aria-labelledby="guideTitle">
     <div class="content-dialog-inner">
       <div class="content-dialog-heading">
-        <div><p class="eyebrow">FIELD GUIDE · COSMOLOGICAL DEVELOPMENT</p><h2 id="guideTitle">HOW TO PLAY THE VOID</h2></div>
+        <div><p class="eyebrow">FIELD GUIDE · COSMOLOGICAL DEVELOPMENT</p><h2 id="guideTitle">HOW TO PLAY OMNIA</h2></div>
         <button class="settings-close" id="closeGuide" type="button" aria-label="Close guide">×</button>
       </div>
       <p class="description">A practical guide to the simulation. New concepts appear here as your universe reaches them.</p>
@@ -186,7 +167,7 @@
         </article>
         <article class="guide-chapter">
           <span class="guide-index">04 · INVESTMENT</span><h3>Structures and Research</h3>
-          <p>Structures increase production and unlock new physical processes. Their costs grow with each level. Hold a Structure purchase to repeat it while you can afford it. Research is usually a one-time discovery that improves production or opens new possibilities. Estimates use the slowest remaining requirement. Recent accepted manual pulses add a second, fading estimate beside the passive baseline.</p>
+          <p>Each Structure level compounds its output at the same rate as its rising cost, keeping investment returns more predictable. Hold a purchase to build repeatedly while resources last. Research is a one-time discovery that improves production or opens new possibilities. One live ETA includes passive production and recent manual pulses.</p>
         </article>
         <article class="guide-chapter">
           <span class="guide-index">05 · PROGRESSION</span><h3>Structure, Development and eras</h3>
@@ -194,7 +175,7 @@
         </article>
         <article class="guide-chapter">
           <span class="guide-index">06 · RESONANCE</span><h3>Production bonuses</h3>
-          <p>Every completed era transition adds +2.5 percentage points to Cosmic Potential and physical-resource production. Every 10 total Structure and Research levels also adds +1.5% production. These bonuses stack with your other upgrades and Multiverse effects.</p>
+          <p>Every completed era transition adds +2.5 percentage points to Cosmic Potential and physical-resource production. Every 10 purchased Structure levels grants +1.5% to all production; Research levels do not count towards this reward. These bonuses stack with your other upgrades and Multiverse effects.</p>
         </article>
         <article class="guide-chapter" data-guide-min-epoch="13" hidden>
           <span class="guide-index">07 · FAR FUTURE</span><h3>Cosmic Fates</h3>
@@ -279,8 +260,8 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <footer><span>THE VOID · BUILD 0.9.2</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
+  <footer><span>OMNIA · BUILD 0.10.0</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
 </main>
-<script src="game.js?v=0.9.2"></script>
+<script src="game.js?v=0.10.0"></script>
 </body>
 </html>
