@@ -129,7 +129,3 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
  .offline-summary-grid strong{font-size:1rem}
 }
 
-/* v0.9.1 — show passive and recent-click estimates as separate lines */
-.upgrade-eta.passive,.upgrade-eta.assisted{display:block;margin-top:4px}
-.upgrade-eta.passive{color:var(--muted)}
-.upgrade-eta.assisted{color:var(--green)}
