@@ -1,6 +1,6 @@
 # OMNIA — The Evolution of Everything v0.10.0
 
-A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
+A dark, installable incremental simulation of everything: cosmic evolution, the emergence of structure, possible cosmic fates and a growing multiverse.
 
 ## Run locally
 Open `index.html` in a browser. PWA installation and offline caching require HTTPS or localhost.
