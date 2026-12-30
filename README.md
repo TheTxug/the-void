@@ -1,4 +1,4 @@
-# THE VOID — Cosmic Evolution v0.9
+# THE VOID — Cosmic Evolution v0.9.1
 
 A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
 
@@ -7,6 +7,14 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
+
+## v0.9.1 — save integrity, manual-aware ETAs and era display
+- The Evolution header and cosmic atlas now use human-readable era numbering (01/18 through 18/18), matching the “eras reached” counter.
+- Structure and Physics Research ETAs retain the passive-production baseline and add a second estimate based on recently accepted manual Cosmic Potential pulses. The assisted estimate uses an eight-second exponential decay and fades after clicking stops; it does not assume continuous manual input.
+- The existing v0.9 save key and data remain compatible. Each universe now receives a stable run identifier, completed Physics Research is merged monotonically from a valid save of that same universe, and the previous valid snapshot is retained as a safety copy.
+- Loading checks the save structure before accepting it. If the main save is unreadable, the safety copy is tried. If neither is readable, automatic saving is paused rather than silently replacing the damaged data with a fresh game; the player can import a backup or deliberately use Full Reset.
+- Service-worker caches are versioned for v0.9.1, the app assets use versioned URLs, and activation only deletes older caches belonging to THE VOID.
+- Existing v0.9 progression and economy values are unchanged. Rebranding to OMNIA, per-era cosmic artwork and progressive cornerstone rebalance remain planned for v0.10.
 
 ## v0.9 — early-game balance, offline evolution and player guide
 - Early-game rebalance focused on the first two stages: base Cosmic Potential production rises from 0.035 to 0.2/sec; Quantum Fluctuations begin at 15 CP; Dark-matter halos at 65 CP; Baryon fields at 70 CP; the first two transition costs are reduced to 100 and 300 CP; the early Development targets become 4/2/2 levels. Inflationary dynamics is reduced to 200 CP. Later-era costs and Development thresholds remain unchanged pending playtesting.
