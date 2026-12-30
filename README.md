@@ -1,4 +1,4 @@
-# THE VOID — Cosmic Evolution v0.9.2
+# OMNIA — The Evolution of Everything v0.10.0
 
 A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
 
@@ -7,6 +7,17 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
+
+## v0.10.0 — OMNIA, a complete economy rebalance and 18 cosmic portraits
+- Rebranded THE VOID as OMNIA — The Evolution of Everything.
+- Replaced the cumulative cosmic illustration with 18 distinct era-specific scenes, from primordial quantum fields and the quark–gluon plasma through stars, galaxies, planetary systems, remnants and the cosmological frontier.
+- Rebalanced all 18 era transition costs and the costs of every Structure and Physics Research item.
+- Structure costs and marginal output now use matching geometric growth curves. Each next level becomes more productive in step with its rising cost, keeping the marginal CP payback consistent at each level of the same structure.
+- Reworked Cosmic Potential and physical-resource production so the new Structure curves feed baryons, dark matter, hydrogen, helium, stars, galaxies, metals, compact remnants, quasars, clusters and dark energy.
+- Replaced fixed cornerstone targets with an 18-era schedule. Requirements increase from era to era, while previously purchased levels continue to count.
+- Structure Milestones now count Structure levels only: every 10 purchased levels grants +1.5% to all production. The Structures panel shows the current bonus and progress towards the next milestone.
+- Physics Research remains persistent across era transitions. The previous v0.9.x save keys are retained, so supported saves migrate in-place without discarding structures, resources, Research or Multiverse records.
+- Service-worker cache and static assets are versioned for OMNIA v0.10.0.
 
 ## v0.9.2 — one live upgrade estimate
 - Replaced the separate passive and recent-click ETA rows with one counter.
