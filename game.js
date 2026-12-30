@@ -70,7 +70,7 @@ const structureDefs={
 const structureYieldDefs={
  fluctuations:[["CP",.20]],darkMatterHalos:[["dark matter",.08],["CP",.14]],baryonClouds:[["baryons",.14],["CP",.12]],
  primordialNucleosynthesis:[["hydrogen",.17],["helium",.04],["CP",.35]],molecularClouds:[["hydrogen",.12],["helium",.035],["CP",.55]],
- stellarNurseries:[["stars",.035],["CP",1.10]],galaxyAssembly:[["galaxies",.003],["CP",3]],
+ stellarNurseries:[["stars",.035],["CP",1.10]],galaxyAssembly:[["galaxies",.012],["CP",3]],
  supernovae:[["heavy elements",.04],["neutron stars",.004],["black holes",.002],["CP",7]],
  neutronMergers:[["heavy elements",.055],["CP",18]],blackHoleSeeds:[["black holes",.003],["CP",22]],
  quasarAccretion:[["quasars",.01],["CP",55]],cosmicWeb:[["groups & clusters",.004],["CP",145]],
@@ -168,7 +168,7 @@ function rates(){
   hydrogenRate:(structureOutput("primordialNucleosynthesis",.17)+structureOutput("molecularClouds",.12))*(1+(r.nucleosynthesis?.35:0))*globalOutput,
   heliumRate:(structureOutput("primordialNucleosynthesis",.04)+structureOutput("molecularClouds",.035))*(1+(r.nucleosynthesis?.35:0))*globalOutput,
   starRate:structureOutput("stellarNurseries",.035)*stellar*(1+(r.stellarFusion?.35:0))*pathStructure*globalOutput,
-  galaxyRate:structureOutput("galaxyAssembly",.003)*growth*pathStructure*globalOutput,
+  galaxyRate:structureOutput("galaxyAssembly",.012)*growth*pathStructure*globalOutput,
   metalRate:(structureOutput("supernovae",.04)+structureOutput("neutronMergers",.055))*stellar*(1+(r.stellarFusion?.35:0)+(r.rProcess?.5:0))*pathRemnant*globalOutput,
   neutronRate:structureOutput("supernovae",.004)*(1+(r.rProcess?.5:0))*pathRemnant*globalOutput,
   blackHoleRate:(structureOutput("supernovae",.002)+structureOutput("blackHoleSeeds",.003))*pathRemnant*globalOutput,
