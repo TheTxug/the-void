@@ -1,4 +1,4 @@
-# THE VOID — Cosmic Evolution v0.9.1
+# THE VOID — Cosmic Evolution v0.9.2
 
 A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
 
@@ -8,9 +8,15 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
 
+## v0.9.2 — one live upgrade estimate
+- Replaced the separate passive and recent-click ETA rows with one counter.
+- The displayed estimate uses the current passive Cosmic Potential rate plus the fading contribution from recently accepted manual pulses. It updates as production changes and returns towards the passive estimate when clicking stops.
+- Physical-resource bottlenecks continue to determine the ready time when they take longer than Cosmic Potential accumulation.
+- No save schema, game balance, era progression or branding changes.
+
 ## v0.9.1 — save integrity, manual-aware ETAs and era display
 - The Evolution header and cosmic atlas now use human-readable era numbering (01/18 through 18/18), matching the “eras reached” counter.
-- Structure and Physics Research ETAs retain the passive-production baseline and add a second estimate based on recently accepted manual Cosmic Potential pulses. The assisted estimate uses an eight-second exponential decay and fades after clicking stops; it does not assume continuous manual input.
+- Structure and Physics Research show a single live ETA based on current combined Cosmic Potential production. Recent accepted manual pulses contribute through an eight-second exponential decay, so the estimate adjusts while clicking and returns towards the passive rate when input stops.
 - The existing v0.9 save key and data remain compatible. Each universe now receives a stable run identifier, completed Physics Research is merged monotonically from a valid save of that same universe, and the previous valid snapshot is retained as a safety copy.
 - Loading checks the save structure before accepting it. If the main save is unreadable, the safety copy is tried. If neither is readable, automatic saving is paused rather than silently replacing the damaged data with a fresh game; the player can import a backup or deliberately use Full Reset.
 - Service-worker caches are versioned for v0.9.1, the app assets use versioned URLs, and activation only deletes older caches belonging to THE VOID.
