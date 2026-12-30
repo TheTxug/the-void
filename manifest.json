@@ -1,7 +1,7 @@
 {
-  "name": "THE VOID — Cosmic Evolution",
-  "short_name": "THE VOID",
-  "description": "A slow, evolving incremental simulation of cosmic history and possible cosmic futures.",
+  "name": "OMNIA — The Evolution of Everything",
+  "short_name": "OMNIA",
+  "description": "An incremental simulation of everything, from the primordial universe to the far future.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
