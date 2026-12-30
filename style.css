@@ -128,4 +128,15 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
  .offline-summary-grid{gap:6px}
  .offline-summary-grid strong{font-size:1rem}
 }
-
+ 
+/* OMNIA v0.10.0 — structure milestone progression */
+.structure-milestone{margin:18px 0 20px;padding:14px 15px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(18,30,32,.82),rgba(8,14,16,.82))}
+.milestone-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.milestone-head>strong{color:var(--accent2);font-size:.62rem;font-weight:750;letter-spacing:.08em;text-align:right;font-variant-numeric:tabular-nums}
+.milestone-track{height:5px;margin:11px 0 8px;overflow:hidden;border-radius:20px;background:#1a292d}
+.milestone-track span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#66888a,#c3d6cb);transition:width .25s ease}
+.milestone-copy{margin:0;color:var(--muted);font-size:.67rem;line-height:1.5}
+.milestone-tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.milestone-chip{padding:4px 7px;border:1px solid var(--line2);border-radius:5px;color:var(--dim);font-size:.57rem;letter-spacing:.06em}
+.milestone-chip.reached{border-color:#688d83;color:var(--green);background:rgba(128,169,155,.07)}
+@media(max-width:620px){.milestone-head{align-items:flex-start;flex-direction:column}.milestone-head>strong{text-align:left}.milestone-tiers{gap:4px}}
