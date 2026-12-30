@@ -129,7 +129,7 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2
  .offline-summary-grid strong{font-size:1rem}
 }
  
-/* OMNIA v0.10.0 — structure milestone progression */
+/* OMNIA v0.10.1 — rebalanced structure milestones */
 .structure-milestone{margin:18px 0 20px;padding:14px 15px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(18,30,32,.82),rgba(8,14,16,.82))}
 .milestone-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .milestone-head>strong{color:var(--accent2);font-size:.62rem;font-weight:750;letter-spacing:.08em;text-align:right;font-variant-numeric:tabular-nums}

@@ -1,4 +1,4 @@
-# OMNIA — The Evolution of Everything v0.10.0
+# OMNIA — The Evolution of Everything v0.10.1
 
 A dark, installable incremental simulation of everything: cosmic evolution, the emergence of structure, possible cosmic fates and a growing multiverse.
 
@@ -8,16 +8,23 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
 
-## v0.10.0 — OMNIA, a complete economy rebalance and 18 cosmic portraits
+## v0.10.1 — economy and progression rebalance
+- Replaced matching cost/output curves with separated curves: Structure costs now grow faster than marginal output, with stronger cost pressure on the earliest Structures. This removes the constant marginal payback that made repeated early investment too attractive.
+- Increased the base prices of all 13 Structures. Output growth now ranges from 1.08–1.10 according to tier, while purchase-cost growth ranges from 1.21–1.26.
+- Physical-resource requirements for Structure purchases now rise with each owned level instead of remaining fixed.
+- Rebuilt all 18 cornerstone schedules with higher cumulative investment targets. Earlier Structure levels still count, but requirements are materially higher and span the relevant recent foundations.
+- Transition CP costs now scale by era (2.0× at the first transition, increasing by 0.18× per era); transition resource requirements also scale with era.
+- Physics Research prices and their physical-resource requirements scale with unlock era. The rapid neutron-capture process and dark-energy equation-of-state research are now explicit requirements for their corresponding late-era transitions.
+- Structure Milestones now grant +1.0% production per 10 purchased Structure levels. Research levels do not count.
+- Existing saves retain their universe, structures, Research, resources and Multiverse records. The new economy applies immediately to future purchases; use a fresh universe when evaluating first-run pacing.
+- Updated the app version, static asset URLs and service-worker cache to v0.10.1.
+
+## v0.10.0 — OMNIA rebrand and cosmic atlas
 - Rebranded THE VOID as OMNIA — The Evolution of Everything.
-- Replaced the cumulative cosmic illustration with 18 distinct era-specific scenes, from primordial quantum fields and the quark–gluon plasma through stars, galaxies, planetary systems, remnants and the cosmological frontier.
-- Rebalanced all 18 era transition costs and the costs of every Structure and Physics Research item.
-- Structure costs and marginal output now use matching geometric growth curves. Each next level becomes more productive in step with its rising cost, keeping the marginal CP payback consistent at each level of the same structure.
-- Reworked Cosmic Potential and physical-resource production so the new Structure curves feed baryons, dark matter, hydrogen, helium, stars, galaxies, metals, compact remnants, quasars, clusters and dark energy.
-- Replaced fixed cornerstone targets with an 18-era schedule. Requirements increase from era to era, while previously purchased levels continue to count.
-- Structure Milestones now count Structure levels only: every 10 purchased levels grants +1.5% to all production. The Structures panel shows the current bonus and progress towards the next milestone.
-- Physics Research remains persistent across era transitions. The previous v0.9.x save keys are retained, so supported saves migrate in-place without discarding structures, resources, Research or Multiverse records.
-- Service-worker cache and static assets are versioned for OMNIA v0.10.0.
+- Added 18 distinct era-specific cosmic scenes, from primordial quantum fields and the quark–gluon plasma through stars, galaxies, planetary systems, remnants and the cosmological frontier.
+- Introduced an 18-era cornerstone schedule and Structure Milestones. v0.10.1 increases the targets and revises the milestone reward.
+- Added the cosmic resource network, persistent Physics Research and save migration from supported previous versions.
+- Added cache-versioning and static-asset versioning for OMNIA.
 
 ## v0.9.2 — one live upgrade estimate
 - Replaced the separate passive and recent-click ETA rows with one counter.
@@ -60,12 +67,12 @@ The repository is configured for GitHub Pages. Keep all app files in the reposit
 - Settings moved to the expanding top-right cogwheel, retaining number notation and guarded full reset.
 
 ## Save migration
-- v0.8, v0.7, v0.6 and older supported save paths remain available through migration into v0.9, preserving supported structures, research and Multiverse records.
+- v0.10.0 and supported v0.9, v0.8, v0.7, v0.6 and older save paths remain available, preserving supported structures, resources, Research and Multiverse records.
 - Number-notation settings are carried forward. Settings remain separate from game progress and survive a full reset.
 - Offline production is now capped at 24 hours with linearly declining efficiency.
 
 ## Scientific framing
 The shared chronology follows the hot Big Bang framework. Early-universe physics beyond tested regimes and all alternative cosmic endings are labelled according to their scientific status; the game does not present speculative fates as established predictions.
 
-## Experimental status
-v0.9 introduces an initial early-game balance pass. The first two stages must be tested from a fresh save, recording time to the first Structure, Stage 1 completion and Stage 2 completion. Do not rebalance later eras until the early-game pacing has been verified and enough playtime is available to assess the mid- and late-game economy.
+## Balance validation
+v0.10.1 is an economy rebalance prompted by excessive cornerstone overshoot and constant marginal payback in v0.10.0. The new curves and gates have been checked with a deterministic progression model; first-run pacing still needs live playtesting from a fresh universe, with transition times and resource bottlenecks recorded.
