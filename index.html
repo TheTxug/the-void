@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050809">
-  <meta name="description" content="THE VOID — uma viagem incremental pela evolução e pelos destinos possíveis do Universo.">
-  <title>THE VOID — Cosmic Evolution v0.9</title>
+  <meta name="description" content="THE VOID — uma viagem incremental pela evolução e pelos destinos possíveis do Universo. Build 0.9.1.">
+  <title>THE VOID — Cosmic Evolution v0.9.1</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=0.9.1">
 </head>
 <body>
 <main class="app">
@@ -29,7 +29,7 @@
   </header>
 
   <section class="hero panel">
-    <div class="hero-topline"><span class="eyebrow" id="eraNumber">ERA 00 · PRIMORDIAL</span><span class="system-state"><i></i><span id="systemState">EVOLVING</span></span></div>
+    <div class="hero-topline"><span class="eyebrow" id="eraNumber">ERA 01 / 18 · PRIMORDIAL</span><span class="system-state"><i></i><span id="systemState">EVOLVING</span></span></div>
     <p class="hero-era" id="heroEra">The primordial universe</p>
     <p class="hero-age" id="heroAge">t ≪ 1 second</p>
     <div class="resource-label">COSMIC POTENTIAL <span class="abstract-tag">ABSTRACT SIMULATION RESOURCE</span></div>
@@ -65,7 +65,7 @@
     <p class="description" id="eraDescription">A hot, dense early state. The earliest moments remain beyond the reach of fully tested physics.</p>
     <div class="science-line"><span class="science-status" id="scienceStatus">THEORETICAL FRONTIER</span><span id="scienceNote">The earliest epoch is not yet fully understood.</span></div>
     <section class="cosmic-atlas" aria-label="Visual evolution of the universe">
-      <div class="atlas-heading"><div><p class="eyebrow">A LIVING COSMIC PORTRAIT</p><h3>The universe, as it takes shape</h3></div><span class="pill" id="visualStage">ERA 00 / 17</span></div>
+      <div class="atlas-heading"><div><p class="eyebrow">A LIVING COSMIC PORTRAIT</p><h3>The universe, as it takes shape</h3></div><span class="pill" id="visualStage">ERA 01 / 18</span></div>
       <svg id="cosmicArtwork" class="cosmic-artwork" viewBox="0 0 760 310" role="img" aria-labelledby="artTitle artDesc" data-era="0">
         <title id="artTitle">A visual timeline of cosmic evolution</title>
         <desc id="artDesc">A layered scientific illustration that gains atoms, nebulae, stars, galaxies, black holes and the cosmic web as the player advances.</desc>
@@ -279,8 +279,8 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <footer><span>THE VOID · BUILD 0.9</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
+  <footer><span>THE VOID · BUILD 0.9.1</span><span id="saveStatus">LOCAL SAVE ACTIVE</span><button id="installButton" class="install-button" hidden>INSTALL APP</button></footer>
 </main>
-<script src="game.js"></script>
+<script src="game.js?v=0.9.1"></script>
 </body>
 </html>
