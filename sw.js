@@ -1,4 +1,4 @@
-const CACHE="the-void-v081-potential-precision";
+const CACHE="the-void-v09-offline-guide";
 const FILES=["./","./index.html","./style.css","./game.js","./manifest.json","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

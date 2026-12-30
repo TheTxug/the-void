@@ -1,4 +1,4 @@
-# THE VOID — Cosmic Evolution v0.8.1
+# THE VOID — Cosmic Evolution v0.9
 
 A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
 
@@ -7,6 +7,15 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
+
+## v0.9 — early-game balance, offline evolution and player guide
+- Early-game rebalance focused on the first two stages: base Cosmic Potential production rises from 0.035 to 0.2/sec; Quantum Fluctuations begin at 15 CP; Dark-matter halos at 65 CP; Baryon fields at 70 CP; the first two transition costs are reduced to 100 and 300 CP; the early Development targets become 4/2/2 levels. Inflationary dynamics is reduced to 200 CP. Later-era costs and Development thresholds remain unchanged pending playtesting.
+- Offline production uses the same production rates as online play, with a 24-hour cap. Efficiency declines linearly from 100% at departure to 0% at 24 hours; production is calculated by integrating the curve, giving 12 equivalent full-rate hours over a full 24-hour absence.
+- Returning after at least 30 seconds away opens a detailed report with total absence, credited time, equivalent full-rate time, average efficiency, per-resource gains and any time beyond the cap.
+- Hidden tabs pause foreground ticks and process the complete absence interval on return, avoiding the previous five-second catch-up ceiling. The same calculation applies when loading a saved game.
+- Structures and Research show a live estimated ready time based on the current CP and physical-resource rates. The estimate uses the slowest remaining requirement and reports when production is unavailable or the purchase is already affordable.
+- A progressive How to Play guide explains the main systems and reveals late-game chapters when their mechanics become available.
+- Save data migrates from v0.8 and earlier supported versions. The v0.9 save schema remains compatible with existing progress; number notation settings are carried forward.
 
 ## v0.8.1 — visible Cosmic Potential precision
 - In standard notation, the main Cosmic Potential counter shows up to four decimal places (without unnecessary trailing zeroes) below 1 billion, so small manual fluctuation pulses are visible instead of being rounded away.
@@ -26,13 +35,12 @@ The repository is configured for GitHub Pages. Keep all app files in the reposit
 - Settings moved to the expanding top-right cogwheel, retaining number notation and guarded full reset.
 
 ## Save migration
-- v0.7 progress and number-notation preferences migrate into v0.8 without losing the current universe, era, resources, structures, research or multiverse records.
-- v0.6 and older supported save paths remain available through their existing migration logic.
-- Settings remain separate from game progress and survive a full reset.
-- Offline production remains capped at 2 hours by default, with 30 minutes added per Primordial Fluctuations multiverse level.
+- v0.8, v0.7, v0.6 and older supported save paths remain available through migration into v0.9, preserving supported structures, research and Multiverse records.
+- Number-notation settings are carried forward. Settings remain separate from game progress and survive a full reset.
+- Offline production is now capped at 24 hours with linearly declining efficiency.
 
 ## Scientific framing
 The shared chronology follows the hot Big Bang framework. Early-universe physics beyond tested regimes and all alternative cosmic endings are labelled according to their scientific status; the game does not present speculative fates as established predictions.
 
 ## Experimental status
-v0.8 replaces the flat development counter with a structure-specific investment ladder. The thresholds are an initial balance pass and should be refined through playtesting, especially at the transition into the stellar era and later high-cost stages.
+v0.9 introduces an initial early-game balance pass. The first two stages must be tested from a fresh save, recording time to the first Structure, Stage 1 completion and Stage 2 completion. Do not rebalance later eras until the early-game pacing has been verified and enough playtime is available to assess the mid- and late-game economy.
