@@ -146,7 +146,6 @@ function eraDevelopmentNeeds(){return Object.entries(eraCornerstoneTargets[state
 function structureTotal(){return Object.values(state.structures).reduce((a,b)=>a+b,0)}
 function researchTotal(){return Object.values(state.research).reduce((a,b)=>a+b,0)}
 function developmentTotal(){return structureTotal()+researchTotal()}
-function eraDevelopmentNeeds(){return developmentAnchorOrder.filter(key=>state.epoch>=structureDefs[key].unlock).slice(-4).map(key=>({key,amount:developmentAnchorTargets[key]}))}
 function developmentNeedsMet(){return eraDevelopmentNeeds().every(n=>(state.structures[n.key]||0)>=n.amount)}
 function developmentMilestonesMet(){const needs=eraDevelopmentNeeds();return needs.filter(n=>(state.structures[n.key]||0)>=n.amount).length}
 function eraProductionMultiplier(){return 1+state.epoch*.025}
@@ -290,6 +289,7 @@ function cosmicSceneMarkup(epoch){
  '<g><g fill="none" stroke="#91aaa8" opacity=".45"><circle cx="155" cy="145" r="38" stroke-width="2"/><circle cx="155" cy="145" r="65" stroke-dasharray="3 9"/><circle cx="380" cy="150" r="95" stroke-width="1.5"/><circle cx="620" cy="140" r="48" stroke-dasharray="4 8"/></g><g><circle cx="155" cy="145" r="22" fill="#ddd8c6"/><circle cx="380" cy="150" r="10" fill="#bfcfc9"/><circle cx="620" cy="140" r="17" fill="#d7dfd1"/></g><path d="M155 145 L380 150 L620 140" stroke="#819e9f" stroke-dasharray="2 10" opacity=".5"/></g>',
  '<g><circle cx="380" cy="155" r="18" fill="#050607" stroke="#d0dcd2" stroke-width="1.2"/><ellipse cx="380" cy="155" rx="92" ry="25" fill="none" stroke="#bdc9bc" stroke-width="5" opacity=".45" transform="rotate(-15 380 155)"/><ellipse cx="380" cy="155" rx="140" ry="44" fill="none" stroke="#7c999c" stroke-width="2" stroke-dasharray="3 10" transform="rotate(22 380 155)"/><g fill="#bbc9bf"><circle cx="220" cy="92" r="5"/><circle cx="545" cy="210" r="7"/><circle cx="600" cy="80" r="4"/><circle cx="160" cy="230" r="3"/></g></g>'
  ];
+ if(scenes.length!==18)throw new Error("OMNIA cosmic atlas must define all 18 eras");
  const title=eras[epoch]?.name||"Cosmic evolution",desc=labels[epoch]||"The universe evolves";
  return '<title id="artTitle">'+title+'</title><desc id="artDesc">'+desc+'</desc><defs><radialGradient id="omGlow"><stop offset="0" stop-color="#f0e9d4" stop-opacity=".85"/><stop offset=".25" stop-color="#9fc0b6" stop-opacity=".38"/><stop offset="1" stop-color="#49676b" stop-opacity="0"/></radialGradient><radialGradient id="omGas"><stop offset="0" stop-color="#a8c3bc" stop-opacity=".55"/><stop offset=".6" stop-color="#607f84" stop-opacity=".2"/><stop offset="1" stop-color="#263b42" stop-opacity="0"/></radialGradient><linearGradient id="omDisk"><stop offset="0" stop-color="#dbe4d7" stop-opacity=".06"/><stop offset=".48" stop-color="#c1d1c6" stop-opacity=".85"/><stop offset=".58" stop-color="#839ea0" stop-opacity=".7"/><stop offset="1" stop-color="#3c5459" stop-opacity=".04"/></linearGradient><filter id="omBlur"><feGaussianBlur stdDeviation="16"/></filter><filter id="omSoft"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="760" height="310" rx="12" fill="#05090b"/><g>'+stars+'</g>'+scenes[epoch];
 }
