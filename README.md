@@ -1,4 +1,4 @@
-# THE VOID — Cosmic Evolution v0.8
+# THE VOID — Cosmic Evolution v0.8.1
 
 A dark, installable incremental simulation of cosmic evolution, from the primordial universe to speculative cosmic fates and a growing multiverse.
 
@@ -7,6 +7,10 @@ Open `index.html` in a browser. PWA installation and offline caching require HTT
 
 ## Publish
 The repository is configured for GitHub Pages. Keep all app files in the repository root. Pushes to `main` trigger a new Pages deployment.
+
+## v0.8.1 — visible Cosmic Potential precision
+- In standard notation, the main Cosmic Potential counter shows up to four decimal places (without unnecessary trailing zeroes) below 1 billion, so small manual fluctuation pulses are visible instead of being rounded away.
+- Scientific, engineering and full number-notation preferences remain unchanged. The save format and game balance are unchanged.
 
 ## v0.8 — clearer progression and readable production bonuses
 - Manual fluctuation pulses grant 12.5% of one second of current passive Cosmic Potential production. The 500 ms pulse interval caps sustained manual input at about +25% of passive production. Every accepted pulse reports the exact CP gained.
